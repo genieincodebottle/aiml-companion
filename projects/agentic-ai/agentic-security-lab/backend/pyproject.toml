@@ -1,0 +1,46 @@
+[project]
+name = "agentic-security-lab"
+version = "0.1.0"
+description = "Agentic Security Lab - the OWASP Top 10 for Agentic Applications (2026), each risk attacked live against a real agent and then blocked by the mitigation written as code."
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [{name = "Rajesh Srivastava"}]
+keywords = [
+    "ai-agents",
+    "agentic-ai",
+    "ai-security",
+    "owasp",
+    "prompt-injection",
+    "tool-misuse",
+    "llm-security",
+    "red-teaming",
+    "gemini",
+]
+
+dependencies = [
+    "pydantic>=2.14.4",
+    "fastapi>=0.165.0",
+    "uvicorn[standard]>=0.54.0",
+    "python-dotenv>=1.2.4",
+    # Gemini is a core dependency: setting GOOGLE_API_KEY is the only step to go live.
+    "google-genai>=3.6.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.2.0",
+    "httpx2>=2.16.2",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["default"]

@@ -2,9 +2,9 @@
 
 > **Learn AI/ML interactively at [AI-ML Companion](https://aimlcompanion.ai/)** - Guided walkthroughs, architecture decisions, hands-on challenges, and narrated overviews.
 
-This folder holds eleven runnable agent projects. Each one builds a working system and is built around
+This folder holds twelve runnable agent projects. Each one builds a working system and is built around
 one idea that is hard to get right in production: routing, disagreement between agents,
-human approval, failure, trust, or measurement. Every project has its own README with
+human approval, failure, security, trust, or measurement. Every project has its own README with
 run steps and a full-system diagram at `docs/high-level-architecture.svg`.
 
 The table follows the suggested order in [Where to start](#where-to-start).
@@ -20,8 +20,9 @@ The table follows the suggested order in [Where to start](#where-to-start).
 | 7 | [AI Incident Commander](incident-commander/) | A bounded agent loop where code decides what is allowed | Yes, offline mode | [Diagram](incident-commander/docs/high-level-architecture.svg) | [README &rarr;](incident-commander/) |
 | 8 | [Autonomous Migration Engineer](migration-engineer/) | Many agents in parallel, and catching reward hacking | Yes, stub mode | [Diagram](migration-engineer/docs/high-level-architecture.svg) | [README &rarr;](migration-engineer/) |
 | 9 | [Mission Control](mission-control/) | The control plane under agents you did not write | Yes, offline mode | [Diagram](mission-control/docs/high-level-architecture.svg) | [README &rarr;](mission-control/) |
-| 10 | [Hermes Ops Agent](hermes-ops-agent/) | Measuring whether an agent's learning loop pays off | Yes, recorded fixture | [Diagram](hermes-ops-agent/docs/high-level-architecture.svg) | [README &rarr;](hermes-ops-agent/) |
-| 11 | [Dream-RSI Explorer](dream-rsi-explorer/) | Learning where a search loop should look next, by replay | No, a Gemini key (tests need none) | [Diagram](dream-rsi-explorer/docs/high-level-architecture.svg) | [Post &rarr;](https://aimlcompanion.ai/blog/dream-rsi-recursive-self-improvement-explained-2026) |
+| 10 | [Agentic Security Lab](agentic-security-lab/) | The OWASP Agentic Top 10, each attacked live and then defended | Yes, offline mode | [Diagram](agentic-security-lab/docs/high-level-architecture.svg) | [README &rarr;](agentic-security-lab/) |
+| 11 | [Hermes Ops Agent](hermes-ops-agent/) | Measuring whether an agent's learning loop pays off | Yes, recorded fixture | [Diagram](hermes-ops-agent/docs/high-level-architecture.svg) | [README &rarr;](hermes-ops-agent/) |
+| 12 | [Dream-RSI Explorer](dream-rsi-explorer/) | Learning where a search loop should look next, by replay | No, a Gemini key (tests need none) | [Diagram](dream-rsi-explorer/docs/high-level-architecture.svg) | [Post &rarr;](https://aimlcompanion.ai/blog/dream-rsi-recursive-self-improvement-explained-2026) |
 
 "Runs with no API key" means the project ships a deterministic stand-in for the model
 (a rule engine, a replay of recorded runs, or a scripted worker) and labels its output
@@ -134,6 +135,20 @@ proven on a six-agent anti-money-laundering investigation squad.
 - **No API key:** yes. Offline mode runs the whole platform; a Gemini key makes it live
 - **Architecture:** [docs/high-level-architecture.svg](mission-control/docs/high-level-architecture.svg)
 
+### [Agentic Security Lab](agentic-security-lab/)
+
+One real agent for each risk in the **OWASP Top 10 for Agentic Applications (2026)**.
+The labs cover goal hijack, tool misuse, privilege abuse, supply chain, code execution, memory
+poisoning, inter-agent messages, cascading failures, human trust and rogue agents. Each
+agent is attacked with the scenarios the OWASP document describes, then run again with the
+mitigations as code. A judge reads the state of a simulated company, so the verdict
+never depends on a model's opinion.
+
+- **Stack:** Python, FastAPI, Gemini (google-genai), React, Playwright
+- **No API key:** yes. A scripted worst-case model plays the fooled agent; a Gemini key shows a real model get hijacked, or refuse, live
+- **Architecture:** [docs/high-level-architecture.svg](agentic-security-lab/docs/high-level-architecture.svg)
+- **Blog:** [Agentic AI security with OWASP Top 10 Attack](https://aimlcompanion.ai/blog/agentic-ai-security-owasp-top-10-labs-2026), the walkthrough of every attack and defence
+
 ### [Hermes Ops Agent](hermes-ops-agent/)
 
 Runs [Hermes Agent](https://github.com/NousResearch/hermes-agent) with hardened config
@@ -179,6 +194,9 @@ From the simplest shape to the hardest questions about trust:
    agent that games its own score.
 9. **[Mission Control](mission-control/)**: the platform layer that governs a fleet of
    agents built by someone else.
+10. **[Agentic Security Lab](agentic-security-lab/)**: the ten OWASP agentic risks, one
+    lab each, attacked on agents like the ones above, and the controls that block an
+    attack even when the model is fooled.
 
 Two projects stand to the side and fit any time after the first two:
 
@@ -193,7 +211,7 @@ Two projects stand to the side and fit any time after the first two:
 
 - **Keys live in `.env`, which every project git-ignores.** Most projects ship a
   `.env.example` to copy; Dream-RSI Explorer has you create `.env` with one line.
-- **Most projects run with no key.** Eight of the eleven ship an offline, replay or
+- **Most projects run with no key.** Nine of the twelve ship an offline, replay or
   stub mode, as listed in the table. The three that need a key mock or fake the model
   in their tests.
 - **Gemini is the default model provider** in most projects. Each README names the
