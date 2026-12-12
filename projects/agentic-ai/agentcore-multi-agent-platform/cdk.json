@@ -1,0 +1,22 @@
+{
+  "app": "python app.py",
+  "toolkitStackName": "MasCDKToolkit",
+  "watch": {
+    "include": [
+      "agents/**",
+      "tools/**",
+      "infra/**",
+      "prompts/**",
+      "policies/**"
+    ]
+  },
+  "context": {
+    "prefix": "mas",
+    "region": "us-east-1",
+    "policyMode": "ENFORCE",
+    "monthlyBudgetUsd": 20,
+    "@aws-cdk/aws-iam:minimizePolicies": true,
+    "@aws-cdk/core:checkSecretUsage": true,
+    "@aws-cdk/core:bootstrapQualifier": "masdemo"
+  }
+}

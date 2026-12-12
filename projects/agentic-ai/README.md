@@ -2,7 +2,7 @@
 
 > **Learn AI/ML interactively at [AI-ML Companion](https://aimlcompanion.ai/)** - Guided walkthroughs, architecture decisions, hands-on challenges, and narrated overviews.
 
-This folder holds twelve runnable agent projects. Each one builds a working system and is built around
+This folder holds thirteen runnable agent projects. Each one builds a working system and is built around
 one idea that is hard to get right in production: routing, disagreement between agents,
 human approval, failure, security, trust, or measurement. Every project has its own README with
 run steps and a full-system diagram at `docs/high-level-architecture.svg`.
@@ -23,6 +23,7 @@ The table follows the suggested order in [Where to start](#where-to-start).
 | 10 | [Agentic Security Lab](agentic-security-lab/) | The OWASP Agentic Top 10, each attacked live and then defended | Yes, offline mode | [Diagram](agentic-security-lab/docs/high-level-architecture.svg) | [README &rarr;](agentic-security-lab/) |
 | 11 | [Hermes Ops Agent](hermes-ops-agent/) | Measuring whether an agent's learning loop pays off | Yes, recorded fixture | [Diagram](hermes-ops-agent/docs/high-level-architecture.svg) | [README &rarr;](hermes-ops-agent/) |
 | 12 | [Dream-RSI Explorer](dream-rsi-explorer/) | Learning where a search loop should look next, by replay | No, a Gemini key (tests need none) | [Diagram](dream-rsi-explorer/docs/high-level-architecture.svg) | [Post &rarr;](https://aimlcompanion.ai/blog/dream-rsi-recursive-self-improvement-explained-2026) |
+| 13 | [AgentCore Multi-Agent Platform](agentcore-multi-agent-platform/) | A supervisor and specialists on AWS, with the controls in code | No, an AWS account (tests need none) | [Diagram](agentcore-multi-agent-platform/docs/high-level-architecture.svg) | [Learn &rarr;](https://aimlcompanion.ai/module/aiAgents/agentCorePlatformProject) |
 
 "Runs with no API key" means the project ships a deterministic stand-in for the model
 (a rule engine, a replay of recorded runs, or a scripted worker) and labels its output
@@ -170,6 +171,20 @@ by replaying recorded searches instead of paying for new ones.
 - **No API key:** no, the search calls Gemini. The tests use a fake client and need no key
 - **Architecture:** [docs/high-level-architecture.svg](dream-rsi-explorer/docs/high-level-architecture.svg)
 
+### [AgentCore Multi-Agent Platform](agentcore-multi-agent-platform/)
+
+A store's support desk on AWS. A supervisor agent sends each question to a policy, an
+operations or an analyst specialist, each on its own Bedrock AgentCore Runtime, and every
+model call goes to Amazon Nova 2 Lite. The key idea is **the controls that sit outside the
+model**: the customer id comes from the signed-in token, a Cedar policy at the Gateway
+refuses refunds over the limit, and a hook harness stops loops, so a fooled model still
+can't act for another customer or refund twice.
+
+- **Stack:** Python, Strands Agents, Bedrock AgentCore, Amazon Nova 2 Lite, Guardrails, AppConfig, AWS CDK
+- **No API key:** no, it deploys to your own AWS account. Only `pytest` runs without one
+- **Architecture:** [docs/high-level-architecture.svg](agentcore-multi-agent-platform/docs/high-level-architecture.svg)
+- **Walkthrough:** [Project: Multi-Agent Platform on AWS (Bedrock AgentCore)](https://aimlcompanion.ai/module/aiAgents/agentCorePlatformProject), one refund request end to end
+
 ---
 
 ## Where to start
@@ -198,12 +213,15 @@ From the simplest shape to the hardest questions about trust:
     lab each, attacked on agents like the ones above, and the controls that block an
     attack even when the model is fooled.
 
-Two projects stand to the side and fit any time after the first two:
+Three projects stand to the side and fit any time after the first two:
 
 - **[Hermes Ops Agent](hermes-ops-agent/)**: operating and measuring an existing agent
   rather than building one.
 - **[Dream-RSI Explorer](dream-rsi-explorer/)**: a research idea, an agent loop that
   improves how it searches.
+- **[AgentCore Multi-Agent Platform](agentcore-multi-agent-platform/)**: the supervisor and
+  specialists shape again, deployed on AWS with identity, policy and limits enforced
+  outside the model. It needs an AWS account.
 
 ---
 
@@ -211,9 +229,9 @@ Two projects stand to the side and fit any time after the first two:
 
 - **Keys live in `.env`, which every project git-ignores.** Most projects ship a
   `.env.example` to copy; Dream-RSI Explorer has you create `.env` with one line.
-- **Most projects run with no key.** Nine of the twelve ship an offline, replay or
-  stub mode, as listed in the table. The three that need a key mock or fake the model
-  in their tests.
+- **Most projects run with no key.** Nine of the thirteen ship an offline, replay or
+  stub mode, as listed in the table. The four that need a key or an AWS account mock or
+  fake the model and services in their tests.
 - **Gemini is the default model provider** in most projects. Each README names the
   environment variable it reads.
 - **Python is managed with [uv](https://docs.astral.sh/uv/) in most projects**; a few

@@ -1,0 +1,11 @@
+.venv
+cdk.out
+.git
+evals
+tests
+infra
+client
+docs
+**/__pycache__
+.mas-outputs.json
+node_modules

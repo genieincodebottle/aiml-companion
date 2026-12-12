@@ -1,0 +1,73 @@
+[
+  {
+    "name": "get_order",
+    "description": "Fetch one order (items, total, status, delivery date, amount already refunded) for the signed-in customer.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "Order id such as ORD-4471"
+        },
+        "customer_id": {
+          "type": "string",
+          "description": "Filled in by the platform from the user's token. Leave empty."
+        }
+      },
+      "required": [
+        "order_id"
+      ]
+    }
+  },
+  {
+    "name": "list_orders",
+    "description": "List the signed-in customer's most recent orders, newest first.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "description": "How many orders, 1 to 25"
+        },
+        "customer_id": {
+          "type": "string",
+          "description": "Filled in by the platform from the user's token. Leave empty."
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "issue_refund",
+    "description": "Refund part or all of an order. Allowed only when refund policy supports it. Amounts above the auto-refund limit are refused and must go to a human.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string"
+        },
+        "amount_cents": {
+          "type": "integer",
+          "description": "Refund amount in cents, e.g. 12900 for 129.00 USD"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Short reason quoting the policy clause used"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "description": "Filled in by the platform. Leave empty."
+        },
+        "customer_id": {
+          "type": "string",
+          "description": "Filled in by the platform from the user's token. Leave empty."
+        }
+      },
+      "required": [
+        "order_id",
+        "amount_cents",
+        "reason"
+      ]
+    }
+  }
+]

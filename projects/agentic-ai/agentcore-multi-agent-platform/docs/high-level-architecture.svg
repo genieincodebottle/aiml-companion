@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 880" width="1180" height="880" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>AgentCore Multi-Agent Platform - High-Level Architecture</title>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1180" height="880" fill="#ffffff"/>
+  <text x="590" y="34" font-size="21" text-anchor="middle" font-weight="700" fill="#111827">AgentCore Multi-Agent Platform - High-Level Architecture</text>
+  <text x="590" y="56" font-size="12" text-anchor="middle" fill="#4b5563">A customer-support desk on AWS: one supervisor, three specialists, every model call on Amazon Nova 2 Lite</text>
+
+  <rect x="24" y="150" width="220" height="52" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="134.0" y="172" font-size="12.5" text-anchor="middle" font-weight="700" fill="#9a3412">Customer</text>
+  <text x="134.0" y="189" font-size="11" text-anchor="middle" fill="#9a3412">signed in, asks a question</text>
+  <rect x="24" y="236" width="220" height="76" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="134.0" y="258" font-size="12.5" text-anchor="middle" font-weight="700" fill="#9a3412">Cognito user pool</text>
+  <text x="134.0" y="275" font-size="11" text-anchor="middle" fill="#9a3412">issues the access token (JWT)</text>
+  <text x="134.0" y="290" font-size="11" text-anchor="middle" fill="#9a3412">the Runtime checks it before</text>
+  <text x="134.0" y="305" font-size="11" text-anchor="middle" fill="#9a3412">any agent code runs</text>
+  <polyline points="134,202 134,234" fill="none" stroke="#6b7280" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="142" y="222" font-size="10.5" text-anchor="start" fill="#374151">sign in</text>
+  <polyline points="244,176 278,176" fill="none" stroke="#6b7280" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="262" y="166" font-size="10.5" text-anchor="middle" fill="#374151">HTTPS</text>
+  <polyline points="280,274 246,274" fill="none" stroke="#6b7280" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="280" y="120" width="525" height="182" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="542" y="144" font-size="14.5" text-anchor="middle" font-weight="700" fill="#4338ca">Supervisor agent (AgentCore Runtime)</text>
+  <rect x="296" y="156" width="493" height="132" rx="6" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.5"/>
+  <text x="542" y="182" font-size="11.5" text-anchor="middle" fill="#3730a3">Model: Amazon Nova 2 Lite, called through us.amazon.nova-2-lite-v1:0</text>
+  <text x="542" y="204" font-size="11.5" text-anchor="middle" fill="#3730a3">Customer id comes from the verified token, never from the model</text>
+  <text x="542" y="226" font-size="11.5" text-anchor="middle" fill="#3730a3">Hook harness: turn, tool call, repeat, token and cost limits</text>
+  <text x="542" y="248" font-size="11.5" text-anchor="middle" fill="#3730a3">AgentCore Memory: facts and preferences, kept per customer</text>
+  <text x="542" y="270" font-size="11.5" text-anchor="middle" fill="#3730a3">Grounding check of the final answer against what specialists returned</text>
+  <polyline points="362,302 362,338" fill="none" stroke="#6b7280" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <polyline points="542,302 542,338" fill="none" stroke="#6b7280" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <polyline points="722,302 722,338" fill="none" stroke="#6b7280" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="542" y="326" font-size="10.5" text-anchor="middle" fill="#374151" stroke="#ffffff" stroke-width="4" paint-order="stroke">invoke_agent_runtime, SigV4</text>
+  <rect x="280" y="340" width="165" height="100" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="362.5" y="362" font-size="12.5" text-anchor="middle" font-weight="700" fill="#1d4ed8">Knowledge agent</text>
+  <text x="362.5" y="379" font-size="11" text-anchor="middle" fill="#1e3a8a">Nova 2 Lite</text>
+  <text x="362.5" y="394" font-size="11" text-anchor="middle" fill="#1e3a8a">finds policy clauses</text>
+  <text x="362.5" y="409" font-size="11" text-anchor="middle" fill="#1e3a8a">IAM callers only</text>
+  <rect x="460" y="340" width="165" height="100" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="542.5" y="362" font-size="12.5" text-anchor="middle" font-weight="700" fill="#1d4ed8">Operations agent</text>
+  <text x="542.5" y="379" font-size="11" text-anchor="middle" fill="#1e3a8a">Nova 2 Lite</text>
+  <text x="542.5" y="394" font-size="11" text-anchor="middle" fill="#1e3a8a">orders tools over MCP</text>
+  <text x="542.5" y="409" font-size="11" text-anchor="middle" fill="#1e3a8a">hook sets customer id</text>
+  <rect x="640" y="340" width="165" height="100" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="722.5" y="362" font-size="12.5" text-anchor="middle" font-weight="700" fill="#1d4ed8">Analyst agent</text>
+  <text x="722.5" y="379" font-size="11" text-anchor="middle" fill="#1e3a8a">Nova 2 Lite</text>
+  <text x="722.5" y="394" font-size="11" text-anchor="middle" fill="#1e3a8a">reads order history</text>
+  <text x="722.5" y="409" font-size="11" text-anchor="middle" fill="#1e3a8a">does the arithmetic</text>
+  <polyline points="362,440 362,518" fill="none" stroke="#6b7280" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <polyline points="542,440 542,518" fill="none" stroke="#6b7280" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <polyline points="722,440 722,518" fill="none" stroke="#6b7280" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="280" y="520" width="165" height="80" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="362.5" y="542" font-size="12.5" text-anchor="middle" font-weight="700" fill="#15803d">Knowledge Base</text>
+  <text x="362.5" y="559" font-size="11" text-anchor="middle" fill="#166534">S3 Vectors index</text>
+  <text x="362.5" y="574" font-size="11" text-anchor="middle" fill="#166534">Titan Text Embeddings V2</text>
+  <rect x="460" y="520" width="345" height="80" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="632.5" y="542" font-size="12.5" text-anchor="middle" font-weight="700" fill="#15803d">AgentCore Gateway (MCP)</text>
+  <text x="632.5" y="559" font-size="11" text-anchor="middle" fill="#166534">Cedar policy, default deny</text>
+  <text x="632.5" y="574" font-size="11" text-anchor="middle" fill="#166534">refund limit checked before the Lambda runs</text>
+  <polyline points="542,600 542,648" fill="none" stroke="#6b7280" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="460" y="650" width="165" height="72" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="542.5" y="672" font-size="12.5" text-anchor="middle" font-weight="700" fill="#15803d">Orders API Lambda</text>
+  <text x="542.5" y="689" font-size="11" text-anchor="middle" fill="#166534">owner, limit, status,</text>
+  <text x="542.5" y="704" font-size="11" text-anchor="middle" fill="#166534">balance, idempotency</text>
+  <polyline points="542,722 542,768" fill="none" stroke="#6b7280" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="460" y="770" width="165" height="60" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="542.5" y="792" font-size="12.5" text-anchor="middle" font-weight="700" fill="#15803d">DynamoDB</text>
+  <text x="542.5" y="809" font-size="11" text-anchor="middle" fill="#166534">orders and refunds, KMS</text>
+  <rect x="640" y="650" width="165" height="72" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="722.5" y="672" font-size="12.5" text-anchor="middle" font-weight="700" fill="#15803d">Code Interpreter</text>
+  <text x="722.5" y="689" font-size="11" text-anchor="middle" fill="#166534">AgentCore sandbox for</text>
+  <text x="722.5" y="704" font-size="11" text-anchor="middle" fill="#166534">the analyst's arithmetic</text>
+  <polyline points="805,390 822,390 822,686 807,686" fill="none" stroke="#6b7280" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="840" y="120" width="316" height="420" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="998" y="144" font-size="14.5" text-anchor="middle" font-weight="700" fill="#b45309">Shared by all four agents</text>
+  <rect x="856" y="156" width="284" height="80" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="998.0" y="178" font-size="12.5" text-anchor="middle" font-weight="700" fill="#b45309">Bedrock Guardrails</text>
+  <text x="998.0" y="195" font-size="11" text-anchor="middle" fill="#78350f">prompt attack, PII, denied topic</text>
+  <text x="998.0" y="210" font-size="11" text-anchor="middle" fill="#78350f">and grounding filters</text>
+  <rect x="856" y="248" width="284" height="72" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="998.0" y="270" font-size="12.5" text-anchor="middle" font-weight="700" fill="#b45309">Prompt Management</text>
+  <text x="998.0" y="287" font-size="11" text-anchor="middle" fill="#78350f">prompts/*.yaml, one immutable</text>
+  <text x="998.0" y="302" font-size="11" text-anchor="middle" fill="#78350f">version per text change</text>
+  <rect x="856" y="332" width="284" height="86" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="998.0" y="354" font-size="12.5" text-anchor="middle" font-weight="700" fill="#b45309">AppConfig</text>
+  <text x="998.0" y="371" font-size="11" text-anchor="middle" fill="#78350f">models, prompt versions, budgets,</text>
+  <text x="998.0" y="386" font-size="11" text-anchor="middle" fill="#78350f">grounding mode, kill switch</text>
+  <text x="998.0" y="401" font-size="11" text-anchor="middle" fill="#78350f">read again every 60 s, no redeploy</text>
+  <rect x="856" y="430" width="284" height="96" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="998.0" y="452" font-size="12.5" text-anchor="middle" font-weight="700" fill="#b45309">Observability</text>
+  <text x="998.0" y="469" font-size="11" text-anchor="middle" fill="#78350f">ADOT traces to CloudWatch GenAI</text>
+  <text x="998.0" y="484" font-size="11" text-anchor="middle" fill="#78350f">EMF metrics: cost, turns, denials</text>
+  <text x="998.0" y="499" font-size="11" text-anchor="middle" fill="#78350f">dashboard and alarms to SNS</text>
+  <polyline points="805,210 838,210" fill="none" stroke="#6b7280" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="24" y="852" width="1132" height="1" fill="#e5e7eb"/>
+  <text x="590" y="871" font-size="11.5" text-anchor="middle" fill="#374151">CDK stacks: MasFoundation, MasData, MasModel stay on pause. MasTools, MasAgents, MasObservability are removed on pause and recreated on resume.</text>
+</svg>

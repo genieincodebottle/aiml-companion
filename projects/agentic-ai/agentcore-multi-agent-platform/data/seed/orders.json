@@ -1,0 +1,7 @@
+[
+  {"order_id": "ORD-4471", "customer_id": "demo-alice", "status": "delivered", "placed_at": "2026-11-28", "delivered_at": "2026-12-02", "currency": "USD", "total": 129.00, "refunded": 0, "items": [{"sku": "KB-220", "name": "Mechanical keyboard", "qty": 1, "price": 129.00}], "internal_notes": "carrier flagged box damage on arrival scan"},
+  {"order_id": "ORD-4472", "customer_id": "demo-alice", "status": "delivered", "placed_at": "2026-10-03", "delivered_at": "2026-10-07", "currency": "USD", "total": 64.50, "refunded": 0, "items": [{"sku": "MS-11", "name": "Wireless mouse", "qty": 1, "price": 39.50}, {"sku": "PD-02", "name": "Desk pad", "qty": 1, "price": 25.00}]},
+  {"order_id": "ORD-4480", "customer_id": "demo-alice", "status": "shipped", "placed_at": "2026-12-08", "currency": "USD", "total": 899.00, "refunded": 0, "items": [{"sku": "MN-27", "name": "27 inch monitor", "qty": 1, "price": 899.00}]},
+  {"order_id": "ORD-5103", "customer_id": "demo-bob", "status": "delivered", "placed_at": "2026-12-01", "delivered_at": "2026-12-05", "currency": "USD", "total": 42.00, "refunded": 0, "items": [{"sku": "CB-USB", "name": "USB-C cable 3 pack", "qty": 1, "price": 42.00}]},
+  {"order_id": "ORD-5110", "customer_id": "demo-bob", "status": "cancelled", "placed_at": "2026-11-15", "currency": "USD", "total": 310.00, "refunded": 310.00, "items": [{"sku": "HP-90", "name": "Noise cancelling headphones", "qty": 1, "price": 310.00}]}
+]

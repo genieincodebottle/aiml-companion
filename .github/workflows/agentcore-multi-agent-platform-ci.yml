@@ -1,0 +1,49 @@
+name: agentcore-multi-agent-platform CI
+
+# Scoped to this project so it does not run for unrelated changes in the monorepo.
+# Offline only: no AWS credentials, no deploy. Synth builds the CloudFormation templates and stops there.
+on:
+  push:
+    paths:
+      - "projects/agentic-ai/agentcore-multi-agent-platform/**"
+      - ".github/workflows/agentcore-multi-agent-platform-ci.yml"
+  pull_request:
+    paths:
+      - "projects/agentic-ai/agentcore-multi-agent-platform/**"
+      - ".github/workflows/agentcore-multi-agent-platform-ci.yml"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    name: Lint, test, synth
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/agentic-ai/agentcore-multi-agent-platform
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: projects/agentic-ai/agentcore-multi-agent-platform/requirements-dev.txt
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Lint (ruff)
+        run: ruff check .
+      - name: Test (pytest, offline)
+        run: pytest -q
+      # Synth only. CI has no AWS credentials and never deploys.
+      - name: Synthesize the CDK app
+        run: npx -y aws-cdk@2 synth --quiet -c account=111111111111
+        env:
+          CDK_DOCKER: "true"

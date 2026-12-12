@@ -1,7 +1,7 @@
 # AI/ML Learning Companion
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
-![Projects](https://img.shields.io/badge/Projects-33-orange)
+![Projects](https://img.shields.io/badge/Projects-35-orange)
 ![Status](https://img.shields.io/badge/Status-Portfolio_Ready-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
@@ -9,14 +9,14 @@
 
 <a href="https://aimlcompanion.ai/"><img src="https://raw.githubusercontent.com/genieincodebottle/generative-ai/main/images/aiml-companion-tour.gif" width="80%" alt="AI-ML Companion tour"></a>
 
-> 33 end-to-end projects covering the full spectrum, from classical ML to production LLM and agent systems. Most are the runnable companion to a module or blog post on the platform, and most follow a common **industry best-practice structure**.
+> 35 end-to-end projects covering the full spectrum, from classical ML to production LLM and agent systems. Most are the runnable companion to a module or blog post on the platform, and most follow a common **industry best-practice structure**.
 
 ---
 
 ## Contents
 
 - [About the AI-ML Companion Platform](#about-the-ai-ml-companion-platform)
-- [Projects](#projects) - all 33, grouped by domain, each with its app module
+- [Projects](#projects) - all 35, grouped by domain, each with its app module
 - [Projects used in more than one module](#projects-used-in-more-than-one-module)
 - [Project Details](#project-details) - what each one actually does
 - [Industry Best-Practice Project Structure](#industry-best-practice-project-structure)
@@ -29,7 +29,7 @@
 
 ## About the AI-ML Companion Platform
 
-These 33 projects are the hands-on companion to **[AI-ML Companion](https://aimlcompanion.ai)**, an interactive platform for learning AI and machine learning by watching it work. Instead of passive video, every concept is taught through **live, animated visualizations** and runnable code: gradient descent stepping down a loss surface, attention weights lighting up across tokens, a network training in real time.
+These 35 projects are the hands-on companion to **[AI-ML Companion](https://aimlcompanion.ai)**, an interactive platform for learning AI and machine learning by watching it work. Instead of passive video, every concept is taught through **live, animated visualizations** and runnable code: gradient descent stepping down a loss surface, attention weights lighting up across tokens, a network training in real time.
 
 - **32 tracks, 500+ modules** from Python and math foundations to deep learning, LLMs, agentic AI, MLOps, and cloud GenAI.
 - **Interactive visualizations**, not slides. See the mechanism move, then experiment with it.
@@ -97,7 +97,7 @@ without its own module links to the blog post or lesson it accompanies.
 
 ### Agentic AI
 
-All 11 agentic projects, what each one teaches and a suggested order: [projects/agentic-ai/README.md](projects/agentic-ai/README.md).
+All 13 agentic projects, what each one teaches and a suggested order: [projects/agentic-ai/README.md](projects/agentic-ai/README.md).
 Every agentic project has a README with run steps and a full-system diagram at `docs/high-level-architecture.svg`.
 
 | # | Project | Domain | Difficulty | Key Tech | App module |
@@ -113,6 +113,8 @@ Every agentic project has a README with run steps and a full-system diagram at `
 | 25 | [Mission Control](projects/agentic-ai/mission-control/) | Agent Control Plane / Governance | Advanced | FastAPI, React, Gemini or offline mode | Agentic AI: [Project: Agent Control Plane (Mission Control)](https://aimlcompanion.ai/module/aiAgents/missionControlProject) |
 | 26 | [Autonomous Migration Engineer](projects/agentic-ai/migration-engineer/) | Coding Agents / Reward Hacking | Advanced | LangGraph, Claude Agent SDK or Gemini, FastAPI, React | Agentic AI: [Project: Autonomous Migration Engineer](https://aimlcompanion.ai/module/aiAgents/migrationEngineerProject) |
 | 27 | [Dream-RSI Explorer](projects/agentic-ai/dream-rsi-explorer/) | Search Policy / Self-Improvement | Advanced | Gemini, uv, Pytest | Blog: [How Dream-RSI lets an AI agent improve how it searches](https://aimlcompanion.ai/blog/dream-rsi-recursive-self-improvement-explained-2026) |
+| 35 | [Agentic Security Lab](projects/agentic-ai/agentic-security-lab/) | Agent Security / OWASP Agentic Top 10 | Advanced | FastAPI, React, Gemini or offline mode | Blog: [Agentic AI security with OWASP Top 10 Attack](https://aimlcompanion.ai/blog/agentic-ai-security-owasp-top-10-labs-2026) |
+| 36 | [AgentCore Multi-Agent Platform](projects/agentic-ai/agentcore-multi-agent-platform/) | Production Multi-Agent on AWS | Advanced | Strands Agents, Bedrock AgentCore, Amazon Nova 2 Lite, AWS CDK | Agentic AI: [Project: Multi-Agent Platform on AWS (Bedrock AgentCore)](https://aimlcompanion.ai/module/aiAgents/agentCorePlatformProject) |
 
 ### Inference Engineering
 
@@ -615,6 +617,36 @@ Implements Dream-RSI on one of the paper's benchmarks, packing 26 circles in a s
 
 ---
 
+#### Agentic Security Lab - The OWASP Agentic Top 10, Attacked and Defended
+
+One real agent for each of the ten risks in the OWASP Top 10 for Agentic Applications (2026), attacked with the scenarios the OWASP document describes. Each agent then runs again with the mitigations written as code, against the same model and the same attack. A judge reads the state of a simulated company to decide whether the attack worked.
+
+**Highlights**
+
+- Ten labs, covering goal hijack, tool misuse, privilege abuse, supply chain, code execution, memory poisoning, inter-agent messages, cascades, human trust and rogue agents
+- A vulnerable and a defended build of every agent, plus a legitimate task the defences must not break
+- Live Gemini runs or a scripted worst-case model with no key; everything is simulated in memory
+- You can be the human approver in the invoice-fraud lab
+
+[Project README](projects/agentic-ai/agentic-security-lab/) · [Blog walkthrough](https://aimlcompanion.ai/blog/agentic-ai-security-owasp-top-10-labs-2026)
+
+---
+
+#### AgentCore Multi-Agent Platform - A Support Desk on AWS with the Controls in Code
+
+A supervisor agent and three specialists answer a store's customers about orders, refunds and shipping. Every model call goes to Amazon Nova 2 Lite, and the controls that matter sit outside the model: identity from the token, Cedar policy at the Gateway, a guardrail on every call, loop limits in a hook harness, versioned prompts and runtime configuration. It deploys to your own AWS account with AWS CDK, so it needs one; only the unit tests run without it.
+
+**Highlights**
+
+- Supervisor and three specialists on Bedrock AgentCore Runtime, with Gateway, Policy, Memory and Code Interpreter
+- A refund checked five times: prompt, harness, Cedar, Lambda and the evals
+- Prompts and models changed through Prompt Management and AppConfig, with no redeploy
+- 8 golden cases and 7 red-team attacks as an evaluation gate
+
+[Project README](projects/agentic-ai/agentcore-multi-agent-platform/) · [Interactive Walkthrough](https://aimlcompanion.ai/module/aiAgents/agentCorePlatformProject)
+
+---
+
 ### Inference Engineering
 
 #### Inference Serving Starter - Benchmark It Properly
@@ -839,6 +871,8 @@ AGENTIC AI
   #25 Mission Control          -> The control plane under agents you did not write
   #23 Hermes Ops Agent         -> Operating an agent, measuring its learning loop
   #27 Dream-RSI Explorer       -> Improving a search policy by replay
+  #35 Agentic Security Lab     -> The OWASP Agentic Top 10, each attacked live and then defended
+  #36 AgentCore Platform       -> A supervisor and specialists on AWS, with the controls in code
        |
 FORWARD DEPLOYMENT
   #30 FDE Engagement Starter   -> Embedded engagement simulation, portfolio artifact
@@ -881,7 +915,9 @@ aiml-companion/
 │   │   ├── incident-commander/         # Bounded Agent Loop + Guardrails in Code
 │   │   ├── mission-control/            # Agent Control Plane + Maker-Checker
 │   │   ├── migration-engineer/         # Coding Agents + Reward Hacking Checks
-│   │   └── dream-rsi-explorer/         # Search Policy Improved by Replay
+│   │   ├── dream-rsi-explorer/         # Search Policy Improved by Replay
+│   │   ├── agentic-security-lab/       # OWASP Agentic Top 10, Attacked + Defended
+│   │   └── agentcore-multi-agent-platform/ # Supervisor + Specialists on Bedrock AgentCore
 │   ├── inference-engineering/
 │   │   └── inference-serving-starter/  # Serving Benchmarks + Incidents + Fleet Size
 │   ├── data-engineering/

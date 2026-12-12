@@ -1,0 +1,9 @@
+# Infra + local tooling. The agent image has its own pins in agents/requirements.txt.
+aws-cdk-lib==2.278.0
+constructs>=10.0.0,<11.0.0
+pyyaml>=6.0
+boto3==1.44.23
+requests>=2.32
+pytest>=8.0
+ruff>=0.8
+-r agents/requirements.txt
