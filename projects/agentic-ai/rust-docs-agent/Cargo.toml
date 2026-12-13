@@ -1,0 +1,17 @@
+[package]
+name = "rust-docs-agent"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "A Rust docs assistant that does agentic RAG: Gemini when you have a key, a deterministic offline agent when you do not"
+publish = false
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+tempfile = "3.27.0"
+thiserror = "2.0.21"
+ureq = "3.6.0"

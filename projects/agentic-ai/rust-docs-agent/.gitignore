@@ -1,0 +1,13 @@
+# Build output
+target/
+
+# Embedding cache written by `cargo run -- index` (rebuilt from data/docs, never commit)
+.cache/
+
+# Real keys live here, never commit
+.env
+
+# The root .gitignore ignores .claude/, but this project ships its Claude Code setup on purpose.
+# Only the personal override file stays ignored.
+!.claude/
+.claude/settings.local.json

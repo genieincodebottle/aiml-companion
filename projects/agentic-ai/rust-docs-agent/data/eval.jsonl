@@ -1,0 +1,22 @@
+{"question": "What are the three ownership rules?", "expected": ["ownership-moves"]}
+{"question": "Why can't I use a String after assigning it to another variable?", "expected": ["ownership-moves", "compiler-errors"]}
+{"question": "What does E0499 mean and how do I fix it?", "expected": ["compiler-errors"]}
+{"question": "How many mutable references can exist at once?", "expected": ["borrowing-rules", "compiler-errors"]}
+{"question": "Why does the compiler say missing lifetime specifier?", "expected": ["lifetimes", "compiler-errors"]}
+{"question": "How does the ? operator convert errors?", "expected": ["result-and-question-mark"]}
+{"question": "Can I use ? in a function that returns nothing?", "expected": ["result-and-question-mark", "compiler-errors"]}
+{"question": "What is the difference between iter and into_iter?", "expected": ["iterators"]}
+{"question": "What is the difference between Fn, FnMut and FnOnce?", "expected": ["closures"]}
+{"question": "When should I use dyn Trait instead of generics?", "expected": ["traits-generics"]}
+{"question": "How do I make clippy fail the build on warnings?", "expected": ["fmt-clippy"]}
+{"question": "When should I use anyhow and when thiserror?", "expected": ["error-crates"]}
+{"question": "How do I build and import a PyO3 module in Python?", "expected": ["pyo3-basics"]}
+{"question": "Why can't I index a string with s[0]?", "expected": ["strings-and-slices"]}
+{"question": "Why does this fail: let mut v = vec![1, 2, 3]; let first = &v[0]; v.push(4); println!(\"{first}\");", "expected": ["compiler-errors", "borrowing-rules"]}
+{"question": "My reference points at something that was dropped at the end of a block, what is the error?", "expected": ["compiler-errors"]}
+{"question": "Why can't I hand the same variable to two functions that each take it by value?", "expected": ["ownership-moves", "compiler-errors"]}
+{"question": "How do I keep a closure around after the function that built it returns?", "expected": ["closures"]}
+{"question": "What stops formatting problems from sneaking into CI?", "expected": ["fmt-clippy"]}
+{"question": "What is the capital of France?", "expected": []}
+{"question": "How do I bake sourdough bread?", "expected": []}
+{"question": "Who won the football world cup in 2022?", "expected": []}

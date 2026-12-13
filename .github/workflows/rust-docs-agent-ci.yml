@@ -1,0 +1,50 @@
+name: rust-docs-agent CI
+
+# Scoped to this project so it does not run for unrelated changes in the monorepo.
+# Offline only: no Gemini key, no network calls to Gemini. The agent runs its rule planner.
+on:
+  push:
+    paths:
+      - "projects/agentic-ai/rust-docs-agent/**"
+      - ".github/workflows/rust-docs-agent-ci.yml"
+  pull_request:
+    paths:
+      - "projects/agentic-ai/rust-docs-agent/**"
+      - ".github/workflows/rust-docs-agent-ci.yml"
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    name: Format, lint, test, demo, eval
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/agentic-ai/rust-docs-agent
+    steps:
+      - uses: actions/checkout@v7
+      # The snippet checker shells out to rustc, so the toolchain must be on PATH.
+      - name: Install the stable Rust toolchain
+        run: rustup toolchain install stable --profile minimal --component rustfmt --component clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: projects/agentic-ai/rust-docs-agent
+      - name: Format check (rustfmt)
+        run: cargo fmt --check
+      - name: Lint (clippy, warnings are errors)
+        run: cargo clippy --all-targets --locked -- -D warnings
+      - name: Test (no key needed)
+        run: cargo test --locked
+      - name: Offline demo
+        run: cargo run --locked -- demo
+      # Fails if retrieval hit rate or citation accuracy drops below the thresholds in src/eval.rs.
+      - name: Offline eval
+        run: cargo run --locked -- eval --offline

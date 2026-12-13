@@ -2,7 +2,7 @@
 
 > **Learn AI/ML interactively at [AI-ML Companion](https://aimlcompanion.ai/)** - Guided walkthroughs, architecture decisions, hands-on challenges, and narrated overviews.
 
-This folder holds thirteen runnable agent projects. Each one builds a working system and is built around
+This folder holds fourteen runnable agent projects. Each one builds a working system and is built around
 one idea that is hard to get right in production: routing, disagreement between agents,
 human approval, failure, security, trust, or measurement. Every project has its own README with
 run steps and a full-system diagram at `docs/high-level-architecture.svg`.
@@ -24,6 +24,7 @@ The table follows the suggested order in [Where to start](#where-to-start).
 | 11 | [Hermes Ops Agent](hermes-ops-agent/) | Measuring whether an agent's learning loop pays off | Yes, recorded fixture | [Diagram](hermes-ops-agent/docs/high-level-architecture.svg) | [README &rarr;](hermes-ops-agent/) |
 | 12 | [Dream-RSI Explorer](dream-rsi-explorer/) | Learning where a search loop should look next, by replay | No, a Gemini key (tests need none) | [Diagram](dream-rsi-explorer/docs/high-level-architecture.svg) | [Post &rarr;](https://aimlcompanion.ai/blog/dream-rsi-recursive-self-improvement-explained-2026) |
 | 13 | [AgentCore Multi-Agent Platform](agentcore-multi-agent-platform/) | A supervisor and specialists on AWS, with the controls in code | No, an AWS account (tests need none) | [Diagram](agentcore-multi-agent-platform/docs/high-level-architecture.svg) | [Learn &rarr;](https://aimlcompanion.ai/module/aiAgents/agentCorePlatformProject) |
+| 14 | [Rust Docs Agent](rust-docs-agent/) | Agentic RAG in Rust: a bounded tool loop, and a rule planner that stands in for the model | Yes, offline mode | [Diagram](rust-docs-agent/#architecture) | [README &rarr;](rust-docs-agent/) |
 
 "Runs with no API key" means the project ships a deterministic stand-in for the model
 (a rule engine, a replay of recorded runs, or a scripted worker) and labels its output
@@ -185,6 +186,19 @@ can't act for another customer or refund twice.
 - **Architecture:** [docs/high-level-architecture.svg](agentcore-multi-agent-platform/docs/high-level-architecture.svg)
 - **Walkthrough:** [Project: Multi-Agent Platform on AWS (Bedrock AgentCore)](https://aimlcompanion.ai/module/aiAgents/agentCorePlatformProject), one refund request end to end
 
+### [Rust Docs Agent](rust-docs-agent/)
+
+A Rust command-line assistant that answers questions about Rust from a small set of
+notes. A bounded loop lets the model call four tools (search, read a section, compile a
+snippet with the local `rustc`, answer), and an answer is refused unless it cites a
+section the agent actually retrieved. The key idea is **the same tool layer and the same
+trace in two modes**: Gemini with a key, a deterministic rule planner without one, so you
+can diff the two runs.
+
+- **Stack:** Rust (edition 2024), clap, ureq, Gemini function calling and `gemini-embedding-001`, BM25
+- **No API key:** yes. Offline mode runs the full agent loop and its evaluation with the rule planner
+- **Architecture:** [Diagram in the README](rust-docs-agent/#architecture)
+
 ---
 
 ## Where to start
@@ -213,7 +227,7 @@ From the simplest shape to the hardest questions about trust:
     lab each, attacked on agents like the ones above, and the controls that block an
     attack even when the model is fooled.
 
-Three projects stand to the side and fit any time after the first two:
+Four projects stand to the side and fit any time after the first two:
 
 - **[Hermes Ops Agent](hermes-ops-agent/)**: operating and measuring an existing agent
   rather than building one.
@@ -222,6 +236,9 @@ Three projects stand to the side and fit any time after the first two:
 - **[AgentCore Multi-Agent Platform](agentcore-multi-agent-platform/)**: the supervisor and
   specialists shape again, deployed on AWS with identity, policy and limits enforced
   outside the model. It needs an AWS account.
+- **[Rust Docs Agent](rust-docs-agent/)**: the smallest agent loop in this folder, in
+  Rust, with an offline stand-in for the model. Good as a first read of how tool calling
+  and citation checks work.
 
 ---
 
@@ -229,7 +246,7 @@ Three projects stand to the side and fit any time after the first two:
 
 - **Keys live in `.env`, which every project git-ignores.** Most projects ship a
   `.env.example` to copy; Dream-RSI Explorer has you create `.env` with one line.
-- **Most projects run with no key.** Nine of the thirteen ship an offline, replay or
+- **Most projects run with no key.** Ten of the fourteen ship an offline, replay or
   stub mode, as listed in the table. The four that need a key or an AWS account mock or
   fake the model and services in their tests.
 - **Gemini is the default model provider** in most projects. Each README names the

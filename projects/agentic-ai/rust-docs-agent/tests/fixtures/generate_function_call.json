@@ -1,0 +1,24 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "functionCall": {
+              "id": "call-1",
+              "name": "search_docs",
+              "args": {"query": "borrow of moved value"}
+            },
+            "thoughtSignature": "sig-abc"
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {"promptTokenCount": 380, "candidatesTokenCount": 32, "totalTokenCount": 412},
+  "modelVersion": "fixture",
+  "responseId": "fixture-1"
+}
