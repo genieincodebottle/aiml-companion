@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge graph with an ontology</title>
+<meta name="color-scheme" content="light dark">
+<script>
+  // Set the theme before the page paints, so a dark user never sees a light flash.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('kg-theme'); } catch (e) { /* storage blocked, use the system setting */ }
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  })();
+</script>
+<link rel="stylesheet" href="/static/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/cytoscape@3.35.1/dist/cytoscape.min.js"
+        integrity="sha384-pT6fKPailJifTmIa6GL1xAvPlHg4V4qSyBkIqkm+5COPhcCegbxvDjXt81Pgm3uU"
+        crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#panel">Skip to the step panel</a>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>Knowledge graph with an ontology</h1>
+    <p class="sub">Incident blast radius</p>
+  </div>
+  <div class="badges" role="group" aria-label="Current setup">
+    <span class="badge" id="badge-store"><span class="k">Graph store</span> <span class="v">Loading</span></span>
+    <span class="badge" id="badge-llm"><span class="k">Extraction</span> <span class="v">Loading</span></span>
+  </div>
+  <div class="datectl">
+    <label for="date">On-call date</label>
+    <input type="date" id="date" min="2026-12-01" max="2026-12-15">
+  </div>
+  <button type="button" class="btn ghost" id="theme" aria-pressed="false">Dark theme</button>
+</header>
+
+<nav class="steps" aria-label="Steps">
+  <div role="tablist" id="steps" aria-label="Learning steps"></div>
+</nav>
+
+<main class="layout" id="main">
+  <section class="graphcard card" aria-labelledby="graph-title">
+    <div class="graphbar">
+      <h2 id="graph-title">Graph</h2>
+      <span class="graphhint" id="graph-hint"></span>
+      <button type="button" class="btn small" id="fit">Fit to view</button>
+    </div>
+    <div class="cywrap">
+      <div id="cy" role="img" tabindex="-1"
+           aria-label="Graph canvas. Every node and edge on it is also available in the lists in the step panel."></div>
+      <div id="graph-empty" class="graph-empty" hidden></div>
+    </div>
+    <div id="legend" class="legend" aria-label="Legend"></div>
+    <div id="inspector-slot"></div>
+  </section>
+
+  <section class="panel card" id="panel" role="tabpanel" tabindex="-1" aria-labelledby="panel-title">
+    <div id="banner" class="banner" hidden></div>
+    <div id="panel-body"></div>
+  </section>
+</main>
+
+<div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<div id="alert" class="sr-only" role="alert" aria-atomic="true"></div>
+
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

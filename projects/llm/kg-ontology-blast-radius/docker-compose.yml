@@ -1,0 +1,29 @@
+# Neo4j Community for this project.
+#
+#   docker compose up -d      start
+#   docker compose down       stop (data stays in the named volume)
+#   docker compose down -v    stop and wipe the database
+#
+# Browser UI: http://localhost:7474   (user "neo4j", password "kgontology123")
+# Note: the app clears this database when it starts, then rebuilds it from data/.
+services:
+  neo4j:
+    image: neo4j:2026.10-community
+    container_name: kg-ontology-neo4j
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/kgontology123
+      NEO4J_server_memory_heap_max__size: 512M
+      NEO4J_server_memory_pagecache_size: 256M
+    volumes:
+      - kg_ontology_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p kgontology123 'RETURN 1' || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+
+volumes:
+  kg_ontology_data:

@@ -1,0 +1,5 @@
+id,name,owner
+checkout-service,Checkout service,checkout
+payments-service,Payments service,payments
+web-frontend,Web frontend,web
+search-service,Search service,search

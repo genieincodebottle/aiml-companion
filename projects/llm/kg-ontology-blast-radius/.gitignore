@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.pytest_cache/
+.ipynb_checkpoints/
+artifacts/
+neo4j_data/
+tmp_ui_check/

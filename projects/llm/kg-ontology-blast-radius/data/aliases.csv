@@ -1,0 +1,9 @@
+alias,type,id
+orders database,Database,orders-db
+ordersdb-prod,Database,orders-db
+catalogue database,Database,catalog-db
+storefront,Service,web-frontend
+checkout team,Team,checkout
+payments team,Team,payments
+web team,Team,web
+search team,Team,search

@@ -1,0 +1,41 @@
+{
+  "_note": "HAND-WRITTEN SAMPLE, not recorded model output. It has the same format extract.py writes, and it includes the kinds of mistakes a real extraction run makes (names that need an alias, a fact with its direction reversed, a service missing from the catalogue, a stale owner, a name matched to the wrong type), so every check in the pipeline has something to catch. Run with a GOOGLE_API_KEY to extract from data/docs/ with a real model.",
+  "documents": {
+    "wiki-checkout.md": [
+      {"subject": "checkout service", "subject_type": "Service", "relation": "DEPENDS_ON", "object": "Orders DB", "object_type": "Database",
+       "evidence": "It reads and writes orders in the Orders DB, so checkout fails when that database is unavailable."},
+      {"subject": "Orders DB", "subject_type": "Database", "relation": "DEPENDS_ON", "object": "checkout service", "object_type": "Service",
+       "evidence": "It reads and writes orders in the Orders DB, so checkout fails when that database is unavailable."},
+      {"subject": "checkout service", "subject_type": "Service", "relation": "OWNED_BY", "object": "Checkout team", "object_type": "Team",
+       "evidence": "The Checkout team owns the service."},
+      {"subject": "Asha", "subject_type": "Person", "relation": "MEMBER_OF", "object": "Checkout team", "object_type": "Team",
+       "evidence": "Asha is the tech lead."}
+    ],
+    "wiki-web-frontend.md": [
+      {"subject": "storefront", "subject_type": "Service", "relation": "DEPENDS_ON", "object": "checkout-service", "object_type": "Service",
+       "evidence": "The basket and payment pages call checkout-service."},
+      {"subject": "storefront", "subject_type": "Service", "relation": "DEPENDS_ON", "object": "search-service", "object_type": "Service",
+       "evidence": "Product pages call search-service for search results."},
+      {"subject": "storefront", "subject_type": "Service", "relation": "OWNED_BY", "object": "Web team", "object_type": "Team",
+       "evidence": "Owned by the Web team."}
+    ],
+    "wiki-search.md": [
+      {"subject": "search service", "subject_type": "Service", "relation": "DEPENDS_ON", "object": "catalogue database", "object_type": "Database",
+       "evidence": "The search service reads products from the catalogue database and keeps its own index."},
+      {"subject": "search service", "subject_type": "Service", "relation": "OWNED_BY", "object": "Web team", "object_type": "Team",
+       "evidence": "It is maintained by the Web team."}
+    ],
+    "postmortem-inc-2041.md": [
+      {"subject": "INC-2041", "subject_type": "Incident", "relation": "AFFECTED", "object": "ordersdb-prod", "object_type": "Database",
+       "evidence": "On 3 December, ordersdb-prod ran out of connections for 40 minutes."},
+      {"subject": "Payments-service", "subject_type": "Service", "relation": "DEPENDS_ON", "object": "orders database", "object_type": "Database",
+       "evidence": "Payments-service could not record refunds, because it writes every refund to the orders database."},
+      {"subject": "INC-2041", "subject_type": "Incident", "relation": "AFFECTED", "object": "Checkout", "object_type": "Service",
+       "evidence": "Checkout returned errors to customers."},
+      {"subject": "Ravi", "subject_type": "Person", "relation": "ON_CALL_FOR", "object": "Payments", "object_type": "Team",
+       "evidence": "Ravi, on call for Payments, restarted the connection pooler."},
+      {"subject": "legacy-billing", "subject_type": "Service", "relation": "DEPENDS_ON", "object": "the same database", "object_type": "Database",
+       "evidence": "The legacy-billing job also failed, since it reads the same database."}
+    ]
+  }
+}
