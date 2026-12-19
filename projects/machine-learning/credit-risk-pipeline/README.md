@@ -227,7 +227,7 @@ this.**
 
 **On Kaggle**, published as a notebook you can copy and edit:
 
-[![Open In Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/code/genieincodebottle/credit-risk-pipeline)
+[![Open In Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/code/rajsri78/credit-risk-pipeline)
 
 **Locally**, after the setup above:
 

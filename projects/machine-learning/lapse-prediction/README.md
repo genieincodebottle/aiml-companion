@@ -157,7 +157,7 @@ runs as-is.
 
 **On Kaggle**, it is published as a notebook you can copy and edit:
 
-[![Open In Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/code/genieincodebottle/lapse-prediction)
+[![Open In Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/code/rajsri78/lapse-prediction)
 
 Click **Copy and Edit** to get your own runnable copy. No internet access is
 needed, since the notebook builds its own data, and the Kaggle image already

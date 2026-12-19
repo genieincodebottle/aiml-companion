@@ -60,7 +60,7 @@ created under `backend/databases/` on first run. None are committed to the repo.
 **Prefer a notebook?** [`notebooks/content_moderation_standalone.ipynb`](notebooks/content_moderation_standalone.ipynb)
 rebuilds the same ideas in standard-library Python with nothing to install:
 [Open in Colab](https://colab.research.google.com/github/genieincodebottle/aiml-companion/blob/main/projects/agentic-ai/content-moderation-project/notebooks/content_moderation_standalone.ipynb)
-or [open on Kaggle](https://www.kaggle.com/code/genieincodebottle/content-moderation-multi-agent).
+or [open on Kaggle](https://www.kaggle.com/code/rajsri78/content-moderation-multi-agent).
 
 ### Full stack: two terminals
 

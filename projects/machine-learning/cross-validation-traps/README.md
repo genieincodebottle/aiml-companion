@@ -268,7 +268,7 @@ jupyter lab notebooks/cross_validation_traps_standalone.ipynb
 
 **On Kaggle**, published as a notebook you can copy and edit:
 
-[![Open In Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/code/genieincodebottle/cross-validation-trap-lab)
+[![Open In Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/code/rajsri78/cross-validation-trap-lab)
 
 Both runtimes ship everything it imports (numpy, pandas, scikit-learn,
 matplotlib), so it runs as-is with the internet toggle off.

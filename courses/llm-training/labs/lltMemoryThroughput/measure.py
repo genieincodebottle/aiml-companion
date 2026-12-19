@@ -9,4 +9,4 @@ for part in ("p1", "p2", "p3"):
     subprocess.run([sys.executable, os.path.join(KAGGLE, "build_nb.py"), os.path.join(HERE, f"kaggle_cells_{part}.py"),
                     os.path.join(KAGGLE, slug), slug, "LLT Memthru " + part.upper()], check=True)
     print(f"push: kaggle kernels push -p {os.path.join(KAGGLE, slug)} --accelerator NvidiaTeslaT4")
-print("after the runs: kaggle kernels output genieincodebottle/<slug> -p kaggle/out/<slug>, then python make_runs.py")
+print("after the runs: kaggle kernels output rajsri78/<slug> -p kaggle/out/<slug>, then python make_runs.py")

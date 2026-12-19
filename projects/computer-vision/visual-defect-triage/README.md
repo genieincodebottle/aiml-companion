@@ -149,7 +149,7 @@ jupyter lab notebooks/visual_defect_triage_standalone.ipynb
 
 **On Kaggle**, published as a notebook you can copy and edit:
 
-[![Open In Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/code/genieincodebottle/visual-defect-triage-vit)
+[![Open In Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/code/rajsri78/visual-defect-triage-vit)
 
 `notebooks/_build_notebook.py` regenerates it. The notebook is authored as a
 plain-text script so it reviews and diffs like code instead of JSON.

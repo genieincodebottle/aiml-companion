@@ -12,7 +12,7 @@ api.authenticate()
 t0 = time.time()
 while True:
     try:
-        st = str(api.kernels_status("genieincodebottle/" + slug))
+        st = str(api.kernels_status("rajsri78/" + slug))
     except Exception as e:                      # transient network errors: wait and ask again
         print("status check failed:", type(e).__name__, flush=True)
         time.sleep(every)
@@ -22,5 +22,5 @@ while True:
     time.sleep(every)
 print("status", st, "after", round((time.time() - t0) / 60, 1), "min", flush=True)
 os.makedirs(out, exist_ok=True)
-api.kernels_output("genieincodebottle/" + slug, path=out, force=True, quiet=True)
+api.kernels_output("rajsri78/" + slug, path=out, force=True, quiet=True)
 print("downloaded to", out, flush=True)

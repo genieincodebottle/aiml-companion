@@ -44,7 +44,7 @@ kdir = os.path.join(HERE, "..", "..", "kaggle", slug)
 os.makedirs(kdir, exist_ok=True)
 with open(os.path.join(kdir, slug + ".ipynb"), "w", encoding="utf-8") as f:
     json.dump(nb(kernel), f, indent=1)
-meta = {"id": "genieincodebottle/" + slug, "title": "LLT QLoRA Lab", "code_file": slug + ".ipynb",
+meta = {"id": "rajsri78/" + slug, "title": "LLT QLoRA Lab", "code_file": slug + ".ipynb",
         "language": "python", "kernel_type": "notebook", "is_private": True, "enable_gpu": True, "enable_tpu": False,
         "enable_internet": True, "dataset_sources": [], "competition_sources": [], "kernel_sources": [],
         "model_sources": [], "keywords": []}

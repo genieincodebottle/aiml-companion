@@ -109,7 +109,7 @@ nb["cells"].append({"cell_type": "code", "metadata": {}, "execution_count": None
 out_dir = os.path.join(HERE, SLUG)
 os.makedirs(out_dir, exist_ok=True)
 json.dump(nb, open(os.path.join(out_dir, SLUG + ".ipynb"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-meta = {"id": "genieincodebottle/" + SLUG, "title": "LLT SFT Notebook", "code_file": SLUG + ".ipynb",
+meta = {"id": "rajsri78/" + SLUG, "title": "LLT SFT Notebook", "code_file": SLUG + ".ipynb",
         "language": "python", "kernel_type": "notebook", "is_private": True, "enable_gpu": True, "enable_tpu": False,
         "enable_internet": True, "dataset_sources": [], "competition_sources": [], "kernel_sources": [],
         "model_sources": [], "keywords": []}

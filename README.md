@@ -306,7 +306,7 @@ Runs offline on numpy alone. Torch and timm sit behind lazy imports.
 - Mined review decisions tagged so they can never enter the evaluation set
 - 29 tests
 
-[Project README](projects/computer-vision/visual-defect-triage/) · [Interactive Walkthrough](https://aimlcompanion.ai/module/computerVision/cvVitCapstone) · [Kaggle Notebook](https://www.kaggle.com/code/genieincodebottle/visual-defect-triage-vit)
+[Project README](projects/computer-vision/visual-defect-triage/) · [Interactive Walkthrough](https://aimlcompanion.ai/module/computerVision/cvVitCapstone) · [Kaggle Notebook](https://www.kaggle.com/code/rajsri78/visual-defect-triage-vit)
 
 #### Site Safety Monitor - The Frame Budget Decides the Architecture
 
@@ -331,7 +331,7 @@ is numpy rather than shapely so the pipeline carries no extra dependency.
 - A CI gate written in false alerts per shift
 - 53 tests
 
-[Project README](projects/computer-vision/site-safety-monitor/) · [Interactive Walkthrough](https://aimlcompanion.ai/module/computerVision/cvYoloCapstone) · [Kaggle Notebook](https://www.kaggle.com/code/genieincodebottle/site-safety-monitor-yolo)
+[Project README](projects/computer-vision/site-safety-monitor/) · [Interactive Walkthrough](https://aimlcompanion.ai/module/computerVision/cvYoloCapstone) · [Kaggle Notebook](https://www.kaggle.com/code/rajsri78/site-safety-monitor-yolo)
 
 ### Deep Learning
 

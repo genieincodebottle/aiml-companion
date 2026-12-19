@@ -188,7 +188,7 @@ jupyter lab notebooks/site_safety_monitor_standalone.ipynb
 
 **On Kaggle**, published as a notebook you can copy and edit:
 
-[![Open In Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/code/genieincodebottle/site-safety-monitor-yolo)
+[![Open In Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/code/rajsri78/site-safety-monitor-yolo)
 
 `notebooks/_build_notebook.py` regenerates it.
 

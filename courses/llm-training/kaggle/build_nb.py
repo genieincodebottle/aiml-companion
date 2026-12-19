@@ -22,7 +22,7 @@ os.makedirs(out_dir, exist_ok=True)
 with open(os.path.join(out_dir, slug + ".ipynb"), "w", encoding="utf-8") as f:
     json.dump(nb, f, indent=1)
 meta = {
-    "id": "genieincodebottle/" + slug, "title": title, "code_file": slug + ".ipynb",
+    "id": "rajsri78/" + slug, "title": title, "code_file": slug + ".ipynb",
     "language": "python", "kernel_type": "notebook", "is_private": True,
     "enable_gpu": True, "enable_tpu": False, "enable_internet": True,
     "dataset_sources": [], "competition_sources": [], "kernel_sources": [], "model_sources": [],

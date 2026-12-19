@@ -142,7 +142,7 @@ if __name__ == "__main__":
         os.makedirs(kdir, exist_ok=True)
         with open(kdir / (v["slug"] + ".ipynb"), "w", encoding="utf-8") as f:
             json.dump(nb(cells), f, indent=1)
-        meta = {"id": "genieincodebottle/" + v["slug"], "title": v["title"], "code_file": v["slug"] + ".ipynb",
+        meta = {"id": "rajsri78/" + v["slug"], "title": v["title"], "code_file": v["slug"] + ".ipynb",
                 "language": "python", "kernel_type": "notebook", "is_private": True, "enable_gpu": True, "enable_tpu": False,
                 "enable_internet": True, "dataset_sources": [], "competition_sources": [], "kernel_sources": [],
                 "model_sources": [], "keywords": []}

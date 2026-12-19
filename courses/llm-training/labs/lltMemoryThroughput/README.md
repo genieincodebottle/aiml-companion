@@ -20,7 +20,7 @@ Parts 1 and 3 also run on one Colab T4. Part 2 needs two GPUs.
 ```
 python measure.py                      # builds kaggle/llt-memthru-p1, -p2, -p3
 # push each with: kaggle kernels push -p kaggle/<slug> --accelerator NvidiaTeslaT4  (private)
-# then: kaggle kernels output genieincodebottle/<slug> -p kaggle/out/<slug>
+# then: kaggle kernels output rajsri78/<slug> -p kaggle/out/<slug>
 python make_runs.py
 ```
 

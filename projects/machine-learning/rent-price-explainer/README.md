@@ -219,7 +219,7 @@ Add SHAP in the first cell if you want the attribution table:
 
 **On Kaggle**, it is published as a notebook you can copy and edit:
 
-[![Open In Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/code/genieincodebottle/rent-price-explainer)
+[![Open In Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/code/rajsri78/rent-price-explainer)
 
 Click **Copy and Edit** to get your own runnable copy. The Kaggle image already
 includes shap, statsmodels and everything else this notebook imports, so it runs

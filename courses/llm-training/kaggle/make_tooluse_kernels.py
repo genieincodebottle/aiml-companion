@@ -188,7 +188,7 @@ def write_kernel(slug, title, nb):
     out = os.path.join(HERE, slug)
     os.makedirs(out, exist_ok=True)
     json.dump(nb, open(os.path.join(out, slug + ".ipynb"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-    meta = {"id": "genieincodebottle/" + slug, "title": title, "code_file": slug + ".ipynb", "language": "python",
+    meta = {"id": "rajsri78/" + slug, "title": title, "code_file": slug + ".ipynb", "language": "python",
             "kernel_type": "notebook", "is_private": True, "enable_gpu": True, "enable_tpu": False, "enable_internet": True,
             "dataset_sources": [], "competition_sources": [], "kernel_sources": [], "model_sources": [], "keywords": []}
     json.dump(meta, open(os.path.join(out, "kernel-metadata.json"), "w", encoding="utf-8"), indent=1)

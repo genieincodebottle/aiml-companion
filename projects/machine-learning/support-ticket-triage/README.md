@@ -207,7 +207,7 @@ jupyter lab notebooks/support_ticket_triage_standalone.ipynb
 
 **On Kaggle**, published as a notebook you can copy and edit:
 
-[![Open In Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/code/genieincodebottle/support-ticket-triage)
+[![Open In Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/code/rajsri78/support-ticket-triage)
 
 Both runtimes ship everything it imports (numpy, pandas, scikit-learn,
 matplotlib, scipy), so it runs as-is with the internet toggle off.
