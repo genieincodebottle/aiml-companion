@@ -1,0 +1,33 @@
+{
+  "note": "Hand-written attempts that show typical mistakes and how the checker's feedback leads to a fix. They were written by hand for this project, not recorded from a model. Each name is a file in examples/. Run with --live to see what a real model writes.",
+  "tasks": {
+    "max_u8": [
+      "max_u8"
+    ],
+    "midpoint": [
+      "midpoint_overflow",
+      "midpoint_halves",
+      "midpoint"
+    ],
+    "abs_diff": [
+      "abs_diff_wrong",
+      "abs_diff"
+    ],
+    "saturating_add": [
+      "saturating_add_overflow",
+      "saturating_add"
+    ],
+    "at": [
+      "at"
+    ],
+    "is_power_of_two": [
+      "is_power_of_two_wrong",
+      "is_power_of_two"
+    ],
+    "bit_length": [
+      "bit_length_loop",
+      "bit_length_off_by_one",
+      "bit_length"
+    ]
+  }
+}

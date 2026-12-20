@@ -1,0 +1,9 @@
+# SMT solver that proves each goal or finds a counterexample
+z3-solver>=4.13
+
+# LLM for the live loop (only used with --live and a key)
+google-genai>=3.3
+python-dotenv>=1.2,<2.0.0
+
+# Tests
+pytest>=9.2
