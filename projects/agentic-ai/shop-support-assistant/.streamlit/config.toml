@@ -1,0 +1,12 @@
+# Only this computer can open the app, so nobody else on your network can use your key.
+[server]
+address = "localhost"
+# No "enter your email" question in the terminal the first time you start the app.
+showEmailPrompt = false
+
+# Hide the Deploy button. This app is meant to run on your own computer.
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

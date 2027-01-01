@@ -1,0 +1,9 @@
+# Python 3.11 or newer. Colab and Kaggle already have all of this installed.
+torch>=2.6
+torchvision>=0.21
+numpy>=1.26
+matplotlib>=3.8
+pillow>=10.0
+certifi
+pytest>=8.0
+jupyterlab>=4.0

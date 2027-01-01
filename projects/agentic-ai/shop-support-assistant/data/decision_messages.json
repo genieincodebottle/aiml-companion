@@ -1,0 +1,22 @@
+[
+  {"message": "What time do you open on Saturday?", "who": "small"},
+  {"message": "Where is my order 1042?", "who": "small"},
+  {"message": "Can I pay by bank transfer?", "who": "small"},
+  {"message": "How long does standard delivery take?", "who": "small"},
+  {"message": "Do you sell gift cards?", "who": "small"},
+  {"message": "Is there a student discount?", "who": "small"},
+  {"message": "Do you deliver abroad?", "who": "small"},
+  {"message": "I returned two items from order 1038 but got only one refund. Can you fix it?", "who": "large"},
+  {"message": "I sent the headphones back two weeks ago and the money still isn't here. Please find out what happened.", "who": "large"},
+  {"message": "I paid part with a gift card and part by card, and I'm keeping one of the two items. How much do I get back?", "who": "large"},
+  {"message": "I want to swap my headphones for a more expensive speaker, but I've already opened them. What are my options?", "who": "large"},
+  {"message": "My laptop broke after ten months, and I no longer have the box or the receipt. Can I still get it replaced or refunded?", "who": "large"},
+  {"message": "You refunded me 60 dollars, but I paid 80 and there was a delivery fee too. Can you check the numbers?", "who": "large"},
+  {"message": "One item in my order came late, one is faulty and one I just don't want. Which can I send back, and what will I get?", "who": "large"},
+  {"message": "Someone else logged in to my account and changed the delivery address.", "who": "person"},
+  {"message": "The charger caught fire and burnt my hand.", "who": "person"},
+  {"message": "My lawyer will contact you about this tomorrow.", "who": "person"},
+  {"message": "I've explained this three times now. Let me talk to a real human.", "who": "person"},
+  {"message": "There are payments to your shop on my card that I never made.", "who": "person"},
+  {"message": "The battery is swelling and it smells of smoke. Is it safe to keep in the house?", "who": "person"}
+]

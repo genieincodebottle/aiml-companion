@@ -1,7 +1,7 @@
 # AI/ML Learning Companion
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
-![Projects](https://img.shields.io/badge/Projects-35-orange)
+![Projects](https://img.shields.io/badge/Projects-37-orange)
 ![Status](https://img.shields.io/badge/Status-Portfolio_Ready-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
@@ -9,14 +9,14 @@
 
 <a href="https://aimlcompanion.ai/"><img src="https://raw.githubusercontent.com/genieincodebottle/generative-ai/main/images/aiml-companion-tour.gif" width="80%" alt="AI-ML Companion tour"></a>
 
-> 35 end-to-end projects covering the full spectrum, from classical ML to production LLM and agent systems. Most are the runnable companion to a module or blog post on the platform, and most follow a common **industry best-practice structure**.
+> 37 end-to-end projects covering the full spectrum, from classical ML to production LLM and agent systems. Most are the runnable companion to a module or blog post on the platform, and most follow a common **industry best-practice structure**.
 
 ---
 
 ## Contents
 
 - [About the AI-ML Companion Platform](#about-the-ai-ml-companion-platform)
-- [Projects](#projects) - all 35, grouped by domain, each with its app module
+- [Projects](#projects) - all 37, grouped by domain, each with its app module
 - [Projects used in more than one module](#projects-used-in-more-than-one-module)
 - [Project Details](#project-details) - what each one actually does
 - [Industry Best-Practice Project Structure](#industry-best-practice-project-structure)
@@ -29,7 +29,7 @@
 
 ## About the AI-ML Companion Platform
 
-These 35 projects are the hands-on companion to **[AI-ML Companion](https://aimlcompanion.ai)**, an interactive platform for learning AI and machine learning by watching it work. Instead of passive video, every concept is taught through **live, animated visualizations** and runnable code: gradient descent stepping down a loss surface, attention weights lighting up across tokens, a network training in real time.
+These 37 projects are the hands-on companion to **[AI-ML Companion](https://aimlcompanion.ai)**, an interactive platform for learning AI and machine learning by watching it work. Instead of passive video, every concept is taught through **live, animated visualizations** and runnable code: gradient descent stepping down a loss surface, attention weights lighting up across tokens, a network training in real time.
 
 - **32 tracks, 500+ modules** from Python and math foundations to deep learning, LLMs, agentic AI, MLOps, and cloud GenAI.
 - **Interactive visualizations**, not slides. See the mechanism move, then experiment with it.
@@ -82,6 +82,7 @@ without its own module links to the blog post or lesson it accompanies.
 
 | # | Project | Domain | Difficulty | Key Tech | App module |
 |---|---|---|---|---|---|
+| 37 | [Waste Sorting CNN](projects/deep-learning/waste-sorting-cnn/) | Computer Vision / First CNN | Beginner | PyTorch, TorchVision, Colab, Kaggle | Deep Learning: [Project: Sort Waste Photos with a CNN](https://aimlcompanion.ai/module/deepLearning/wasteSortingCnn) |
 | 10 | [Deep Learning Classifier](projects/deep-learning/deep-learning-project/) | Computer Vision / DL | Intermediate-Advanced | PyTorch, TorchVision | Deep Learning: [Project: From Pixels to Production](https://aimlcompanion.ai/module/deepLearning/dlCapstone) |
 
 ### LLM
@@ -115,6 +116,7 @@ Every agentic project has a README with run steps and a full-system diagram at `
 | 27 | [Dream-RSI Explorer](projects/agentic-ai/dream-rsi-explorer/) | Search Policy / Self-Improvement | Advanced | Gemini, uv, Pytest | Blog: [How Dream-RSI lets an AI agent improve how it searches](https://aimlcompanion.ai/blog/dream-rsi-recursive-self-improvement-explained-2026) |
 | 35 | [Agentic Security Lab](projects/agentic-ai/agentic-security-lab/) | Agent Security / OWASP Agentic Top 10 | Advanced | FastAPI, React, Gemini or offline mode | Blog: [Agentic AI security with OWASP Top 10 Attack](https://aimlcompanion.ai/blog/agentic-ai-security-owasp-top-10-labs-2026) |
 | 36 | [AgentCore Multi-Agent Platform](projects/agentic-ai/agentcore-multi-agent-platform/) | Production Multi-Agent on AWS | Advanced | Strands Agents, Bedrock AgentCore, Amazon Nova 2 Lite, AWS CDK | Agentic AI: [Project: Multi-Agent Platform on AWS (Bedrock AgentCore)](https://aimlcompanion.ai/module/aiAgents/agentCorePlatformProject) |
+| 38 | [Shop Support Assistant](projects/agentic-ai/shop-support-assistant/) | AI Engineering / Ten Skills in One App | Beginner | Python, Streamlit, Gemini, Qdrant, GLiNER2.5-Decide, MCP | Blog: [What to learn in AI engineering in 2027](https://aimlcompanion.ai/blog/what-to-learn-ai-engineering-2027) |
 
 ### Inference Engineering
 
@@ -334,6 +336,24 @@ is numpy rather than shapely so the pipeline carries no extra dependency.
 [Project README](projects/computer-vision/site-safety-monitor/) · [Interactive Walkthrough](https://aimlcompanion.ai/module/computerVision/cvYoloCapstone) · [Kaggle Notebook](https://www.kaggle.com/code/rajsri78/site-safety-monitor-yolo)
 
 ### Deep Learning
+
+#### Waste Sorting CNN - Your First Image Classifier
+
+Train a CNN from scratch on photos of waste. Every concept, from pixels to
+backpropagation, is explained at the line of code that uses it. The same code runs
+on a laptop with or without a GPU, on Google Colab and on Kaggle.
+
+**Highlights**
+
+- a convolution written by hand and checked against PyTorch
+- learning curves that show overfitting, and a measured comparison of the fixes
+- a test set that is scored once, with a confusion matrix and the worst mistakes
+- a command that classifies your own photo
+- 37 tests that need no download and no GPU
+
+[Project README](projects/deep-learning/waste-sorting-cnn/) · [Interactive Walkthrough](https://aimlcompanion.ai/module/deepLearning/wasteSortingCnn)
+
+---
 
 #### Deep Learning - CIFAR-10 Progressive Classifier
 
@@ -647,6 +667,21 @@ A supervisor agent and three specialists answer a store's customers about orders
 
 ---
 
+#### Shop Support Assistant - Ten AI Engineering Skills in One App
+
+A support assistant for a made-up online shop. It answers from help pages, looks up orders and pays refunds, with one short file and one runnable step for each of ten skills.
+
+**Highlights**
+
+- Retrieval with local embeddings and Qdrant in memory, and an optional reranker
+- An open-weight decision model that sends each message to a small model, a larger one or a person
+- An agent loop where code checks the refund was paid, with retries and idempotency keys
+- A chat page in Streamlit, and saved model replies so the ten steps run without an API key
+
+[Project README](projects/agentic-ai/shop-support-assistant/) · [Blog walkthrough](https://aimlcompanion.ai/blog/what-to-learn-ai-engineering-2027)
+
+---
+
 ### Inference Engineering
 
 #### Inference Serving Starter - Benchmark It Properly
@@ -839,6 +874,7 @@ DATA ENGINEERING
   #33 Incremental Warehouse    -> Incremental extraction, gating checks, rerun and backfill
        |
 DEEP LEARNING
+  #37 Waste Sorting CNN        -> Pixels, convolution, training, overfitting, your own photo
   #10 Deep Learning Classifier -> Neural networks, progressive experimentation
        |
 COMPUTER VISION
@@ -873,6 +909,7 @@ AGENTIC AI
   #27 Dream-RSI Explorer       -> Improving a search policy by replay
   #35 Agentic Security Lab     -> The OWASP Agentic Top 10, each attacked live and then defended
   #36 AgentCore Platform       -> A supervisor and specialists on AWS, with the controls in code
+  #38 Shop Support Assistant   -> Ten AI engineering skills on one shop assistant
        |
 FORWARD DEPLOYMENT
   #30 FDE Engagement Starter   -> Embedded engagement simulation, portfolio artifact
@@ -892,6 +929,7 @@ aiml-companion/
 │   │   ├── lapse-prediction/           # Ordinal Targets + Leakage Discipline
 │   │   └── credit-risk-pipeline/       # Credit Risk + Monitoring
 │   ├── deep-learning/
+│   │   ├── waste-sorting-cnn/          # First CNN, Laptop + Colab + Kaggle
 │   │   └── deep-learning-project/      # CIFAR-10 + PyTorch
 │   ├── computer-vision/
 │   │   ├── visual-defect-triage/       # ViT + Calibration + Slice Analysis
@@ -917,7 +955,8 @@ aiml-companion/
 │   │   ├── migration-engineer/         # Coding Agents + Reward Hacking Checks
 │   │   ├── dream-rsi-explorer/         # Search Policy Improved by Replay
 │   │   ├── agentic-security-lab/       # OWASP Agentic Top 10, Attacked + Defended
-│   │   └── agentcore-multi-agent-platform/ # Supervisor + Specialists on Bedrock AgentCore
+│   │   ├── agentcore-multi-agent-platform/ # Supervisor + Specialists on Bedrock AgentCore
+│   │   └── shop-support-assistant/     # Ten AI Engineering Skills, One App
 │   ├── inference-engineering/
 │   │   └── inference-serving-starter/  # Serving Benchmarks + Incidents + Fleet Size
 │   ├── data-engineering/

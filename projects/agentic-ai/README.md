@@ -2,7 +2,7 @@
 
 > **Learn AI/ML interactively at [AI-ML Companion](https://aimlcompanion.ai/)** - Guided walkthroughs, architecture decisions, hands-on challenges, and narrated overviews.
 
-This folder holds fourteen runnable agent projects. Each one builds a working system and is built around
+This folder holds fifteen runnable agent projects. Each one builds a working system and is built around
 one idea that is hard to get right in production: routing, disagreement between agents,
 human approval, failure, security, trust, or measurement. Every project has its own README with
 run steps and a full-system diagram at `docs/high-level-architecture.svg`.
@@ -25,6 +25,7 @@ The table follows the suggested order in [Where to start](#where-to-start).
 | 12 | [Dream-RSI Explorer](dream-rsi-explorer/) | Learning where a search loop should look next, by replay | No, a Gemini key (tests need none) | [Diagram](dream-rsi-explorer/docs/high-level-architecture.svg) | [Post &rarr;](https://aimlcompanion.ai/blog/dream-rsi-recursive-self-improvement-explained-2026) |
 | 13 | [AgentCore Multi-Agent Platform](agentcore-multi-agent-platform/) | A supervisor and specialists on AWS, with the controls in code | No, an AWS account (tests need none) | [Diagram](agentcore-multi-agent-platform/docs/high-level-architecture.svg) | [Learn &rarr;](https://aimlcompanion.ai/module/aiAgents/agentCorePlatformProject) |
 | 14 | [Rust Docs Agent](rust-docs-agent/) | Agentic RAG in Rust: a bounded tool loop, and a rule planner that stands in for the model | Yes, offline mode | [Diagram](rust-docs-agent/#architecture) | [README &rarr;](rust-docs-agent/) |
+| 15 | [Shop Support Assistant](shop-support-assistant/) | Ten skills in one small assistant, with a chat page and one step for each | Yes, recorded answers | [Diagram](shop-support-assistant/docs/high-level-architecture.svg) | [Post &rarr;](https://aimlcompanion.ai/blog/what-to-learn-ai-engineering-2027) |
 
 "Runs with no API key" means the project ships a deterministic stand-in for the model
 (a rule engine, a replay of recorded runs, or a scripted worker) and labels its output
@@ -198,6 +199,17 @@ can diff the two runs.
 - **Stack:** Rust (edition 2024), clap, ureq, Gemini function calling and `gemini-embedding-001`, BM25
 - **No API key:** yes. Offline mode runs the full agent loop and its evaluation with the rule planner
 - **Architecture:** [Diagram in the README](rust-docs-agent/#architecture)
+
+### [Shop Support Assistant](shop-support-assistant/)
+
+A support assistant for a made-up online shop that answers from help pages, looks up orders
+and pays refunds. It has a chat page and **one short file and one step for each of ten skills**, from
+retrieval and evaluation to the agent loop, retries and security checks. It's the smallest
+project here, so it's a good first one if you're new to agents.
+
+- **Stack:** Python with no framework, Streamlit, Gemini or Claude, local embeddings with Qdrant in memory, an open-weight decision model, MCP, Agent Skills, Pytest
+- **No API key:** yes. The ten steps replay answers recorded from real models
+- **Architecture:** [docs/high-level-architecture.svg](shop-support-assistant/docs/high-level-architecture.svg)
 
 ---
 

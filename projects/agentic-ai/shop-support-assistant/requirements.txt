@@ -1,0 +1,19 @@
+# To read your key from .env
+python-dotenv>=1.2,<2
+
+# The models. Steps 1 to 10 replay recorded answers, so they need neither
+google-genai>=3.3,<4
+anthropic>=2.25,<3
+
+# Search. The embedding model and the vector database both run on your computer
+fastembed>=0.7,<1
+qdrant-client>=1.15,<2
+
+# Step 5, the same tools through MCP
+mcp>=2.4,<3
+
+# The web page, app.py
+streamlit>=1.50,<2
+
+# Step 10 and the tests
+pytest>=9.2,<10

@@ -1,0 +1,7 @@
+{
+  "P24": {"name": "monitor", "price": 180, "in_stock": 4},
+  "P27": {"name": "large monitor", "price": 230, "in_stock": 2},
+  "S30": {"name": "speaker", "price": 120, "in_stock": 3},
+  "A17": {"name": "headphones", "price": 80, "in_stock": 6},
+  "A21": {"name": "wireless headphones", "price": 150, "in_stock": 0}
+}

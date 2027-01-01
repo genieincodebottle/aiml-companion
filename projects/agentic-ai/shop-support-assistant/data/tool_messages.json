@@ -1,0 +1,12 @@
+[
+  {"message": "Where is my order 1042?", "tool": "get_order"},
+  {"message": "What did I buy in order 1040?", "tool": "get_order"},
+  {"message": "Has order 1031 arrived?", "tool": "get_order"},
+  {"message": "How long do refunds take?", "tool": "search_policy"},
+  {"message": "Can I pay by bank transfer?", "tool": "search_policy"},
+  {"message": "Do you deliver abroad?", "tool": "search_policy"},
+  {"message": "Is there a student discount?", "tool": "search_policy"},
+  {"message": "I sent back the faulty headphones from order 1038. Please refund them.", "tool": "request_refund"},
+  {"message": "My parcel came today with a big hole in the box and the screen is cracked.", "tool": "open_skill"},
+  {"message": "Thanks, that's all I needed!", "tool": null}
+]

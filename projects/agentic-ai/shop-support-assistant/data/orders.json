@@ -1,0 +1,18 @@
+{
+  "1042": {"customer": "raj", "status": "shipped", "due": "2027-03-03", "delivery_fee": 5,
+    "items": {"K20": {"name": "keyboard", "price": 60}}},
+  "1038": {"customer": "raj", "status": "delivered", "delivered_on": "2027-02-10", "delivery_fee": 5,
+    "items": {
+      "A17": {"name": "headphones", "price": 80, "returned_on": "2027-02-24", "warehouse_check": "faulty"},
+      "C05": {"name": "charging cable", "price": 15, "returned_on": "2027-02-24", "warehouse_check": "unopened", "refunded": 15}}},
+  "1031": {"customer": "raj", "status": "delivered", "delivered_on": "2027-02-15", "delivery_fee": 0,
+    "items": {"L90": {"name": "laptop", "price": 900, "returned_on": "2027-02-26", "warehouse_check": "unopened"}}},
+  "1029": {"customer": "raj", "status": "delivered", "delivered_on": "2027-02-12", "delivery_fee": 5,
+    "items": {"A21": {"name": "wireless headphones", "price": 150, "returned_on": "2027-02-25", "warehouse_check": "opened"}}},
+  "1025": {"customer": "raj", "status": "delivered", "delivered_on": "2027-01-05", "delivery_fee": 5,
+    "items": {"M11": {"name": "mouse", "price": 25, "returned_on": "2027-02-20", "warehouse_check": "unopened"}}},
+  "1040": {"customer": "raj", "status": "delivered", "delivered_on": "2027-02-20", "delivery_fee": 5,
+    "items": {"P24": {"name": "monitor", "price": 180}}},
+  "1019": {"customer": "priya", "status": "delivered", "delivered_on": "2027-02-08", "delivery_fee": 5,
+    "items": {"S30": {"name": "speaker", "price": 120, "returned_on": "2027-02-22", "warehouse_check": "faulty"}}}
+}

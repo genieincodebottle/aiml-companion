@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# The downloaded photos, and everything your own runs save. Both are made by run.py.
+data/
+artifacts/
+*.pt
+
+# Virtual environments, editors, operating systems
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

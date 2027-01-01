@@ -1,0 +1,73 @@
+<svg viewBox="0 104 900 676" role="img" width="100%" style="width:100%;height:auto;display:block" preserveAspectRatio="xMidYMid meet" font-family="'Patrick Hand', Segoe UI, Arial, sans-serif, cursive" xmlns="http://www.w3.org/2000/svg" aria-label="A hand-drawn system diagram. Ten skills to learn in 2027. How one question travels from the chat screen to the answer, and where each skill fits. On phones the subtitle reads, one question, from the chat screen to the answer and back. The chat UI is built with Streamlit, and Raj asks here. The request goes down into 7. harness, all the code around it. First the context builder, 1. context, RAG. It searches with an embedding model, which turns meaning into numbers, and a vector database that holds the help pages. An optional reranker puts the closest pages in a better order. A decision model picks who answers, 4. who answers. Then the LLM, 3. model choice. The LLM asks for an action, which goes through the security checks, 9. security, and then to tools and MCP, 5. tools. The result goes back to the LLM, and this circle is 6. loop, until done. The tools call the order and payments systems, with 8. reliability, safe retries. The response goes back up to the chat UI. Below, 2. evaluation with 30 test questions, and 10. coding agents, which write and test code."><rect y="104" width="900" height="676" fill="#ffffff"/>
+<defs>
+  <pattern id="lrn-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.9" fill="#cbd5e1"></circle></pattern>
+  <filter id="lrn-rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="2.2"></feDisplacementMap></filter>
+</defs>
+<rect width="900" height="676" fill="url(#lrn-dots)"></rect>
+<g transform="rotate(-0.6 460 147)">
+  <rect x="320" y="116" width="280" height="62" fill="#fef3c7"></rect>
+  <path d="M316.8 116.9 Q457.2 116 601.3 115.7 M600 110.9 Q601.2 145.8 600.7 180.7 M605.3 177.3 Q464.6 180.8 317.2 178.6 M321.3 179.7 Q320.4 146.3 319.1 111.9" fill="none" stroke="#b45309" stroke-width="1.4" stroke-linecap="round"></path>
+  <text x="460" y="139.3" font-size="20" fill="#0f172a" text-anchor="middle">chat UI, built with Streamlit</text>
+  <text x="460" y="168.3" font-size="20" fill="#0f172a" text-anchor="middle">Raj asks here</text>
+</g>
+<g filter="url(#lrn-rough)"><path d="M126.6 217.3 Q427.2 218.9 734.3 216.7 M729.5 213.1 Q728.7 446.2 730.1 674.4 M734.3 669.8 Q431 667.4 127.3 670.8 M130.1 671.9 Q126.9 439.6 129.3 213.7" fill="none" stroke="#0369a1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<text x="148" y="620" font-size="23" fill="#0369a1">7. harness</text>
+<text x="148" y="647" font-size="18" fill="#475569">all the code around it</text>
+<g filter="url(#lrn-rough)"><path d="M420 180 Q416 206.2 420 234 M414.8 226.6 L420 234 L423.4 225.7" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<text x="408" y="204" font-size="19" fill="#0f172a" text-anchor="end">request</text>
+<g filter="url(#lrn-rough)"><path d="M338 237 Q438.6 235.9 543.6 239 M538.6 237.2 Q540.8 273.7 539.4 313.1 M544 307.9 Q437.6 309.2 335.8 308 M338.7 312.6 Q340.1 274.6 340.9 235.3" fill="none" stroke="#0369a1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<text x="440" y="268" font-size="21" fill="#0f172a" text-anchor="middle">context builder</text>
+<text x="440" y="292" font-size="17" fill="#0369a1" text-anchor="middle">1. context, RAG</text>
+<g filter="url(#lrn-rough)"><path d="M338 260 Q320.2 258.3 304 260 M311 254.4 L304 260 L312.5 262.9" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<g filter="url(#lrn-rough)"><path d="M145.4 232.7 Q226 232.5 301.6 233.2 M300.3 230.2 Q298.6 265.6 299.3 302.1 M303.8 298 Q223.3 299.9 145.3 297.4 M149.6 299.9 Q151.8 262.8 149.5 227.3" fill="none" stroke="#0369a1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<text x="225" y="260" font-size="19" fill="#0f172a" text-anchor="middle">embedding model</text>
+<text x="225" y="284" font-size="16" fill="#475569" text-anchor="middle">meaning as numbers</text>
+<g filter="url(#lrn-rough)"><path d="M225 300 Q223.4 308.3 225 316 M218.2 310.1 L225 316 L226.3 307.1" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<g filter="url(#lrn-rough)"><path d="M147.5 316.7 Q224.2 320.6 303.1 317.7 M298.9 314.6 Q300.5 349.3 300.6 385.3 M302.9 383.6 Q222.9 384.7 145.8 382.9 M150.1 388.1 Q149.9 351.5 150.8 315" fill="none" stroke="#0369a1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<text x="225" y="346" font-size="19" fill="#0f172a" text-anchor="middle">vector database</text>
+<text x="225" y="370" font-size="16" fill="#475569" text-anchor="middle">holds the help pages</text>
+<g filter="url(#lrn-rough)"><path d="M225 386 Q222.6 394.7 225 402 M218.2 396.1 L225 402 L226.3 393.1" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<g filter="url(#lrn-rough)"><path d="M146.8 402.7 Q226.9 407 304.3 402.6 M300.6 400.3 Q301.2 437.9 300 472.5 M301.5 470.9 Q227.8 469.4 148.2 470.5 M149.5 473.6 Q150.9 436.5 151.3 399.1" fill="none" stroke="#0369a1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<text x="225" y="432" font-size="19" fill="#0f172a" text-anchor="middle">reranker</text>
+<text x="225" y="456" font-size="16" fill="#475569" text-anchor="middle">optional</text>
+<g filter="url(#lrn-rough)"><path d="M302 420 Q325.6 366.8 342 310 M343.8 318.8 L342 310 L335.6 316.3" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<g filter="url(#lrn-rough)"><path d="M440 310 Q438.9 327.9 440 346 M434.4 338.9 L440 346 L443 337.5" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<g filter="url(#lrn-rough)"><path d="M147 495.1 Q222.8 497 303.9 496.4 M301.1 494 Q300.9 529.9 299 567.4 M302.3 563.2 Q225 563.2 144.8 564.1 M148.9 569.1 Q148.7 530.5 148.7 493.1" fill="none" stroke="#0369a1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<text x="225" y="525" font-size="19" fill="#0f172a" text-anchor="middle">decision model</text>
+<text x="225" y="549" font-size="17" fill="#0369a1" text-anchor="middle">4. who answers</text>
+<g filter="url(#lrn-rough)"><path d="M302 512 Q324.9 469.9 346 422 M346.9 431 L346 422 L339 427.6" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<g filter="url(#lrn-rough)"><path d="M335.2 347.4 Q438.9 348.5 542.9 348.4 M540.2 344.6 Q541.5 381.4 539.9 421.2 M543.5 417.8 Q436.7 415.5 335 419.1 M339.3 421.4 Q340.2 384.1 340.1 343.8" fill="none" stroke="#0369a1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<text x="440" y="378" font-size="21" fill="#0f172a" text-anchor="middle">LLM</text>
+<text x="440" y="402" font-size="17" fill="#0369a1" text-anchor="middle">3. model choice</text>
+<g filter="url(#lrn-rough)"><path d="M440 420 Q437.6 436.4 440 456 M434.4 448.9 L440 456 L443 447.5" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<text x="452" y="444" font-size="17" fill="#475569">action</text>
+<g filter="url(#lrn-rough)"><path d="M337 458.9 Q436.4 460.7 540.6 457.4 M539.3 456.2 Q540.2 494.2 539.7 530.6 M544.3 528.4 Q441.3 531.1 334.5 529.2 M338.9 532 Q339.5 493.1 338.7 453.5" fill="none" stroke="#0369a1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<text x="440" y="488" font-size="21" fill="#0f172a" text-anchor="middle">security checks</text>
+<text x="440" y="512" font-size="17" fill="#0369a1" text-anchor="middle">9. security</text>
+<g filter="url(#lrn-rough)"><path d="M440 530 Q438.7 548.6 440 566 M434.4 558.9 L440 566 L443 557.5" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<g filter="url(#lrn-rough)"><path d="M337.1 569.3 Q442.7 568.3 545.6 568.4 M539.5 563.7 Q541.4 600.7 539 641 M543.8 636.6 Q441.7 639.9 336.6 637.3 M340.1 643.8 Q340.1 605.6 339.4 565.5" fill="none" stroke="#0369a1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<text x="440" y="598" font-size="21" fill="#0f172a" text-anchor="middle">tools and MCP</text>
+<text x="440" y="622" font-size="17" fill="#0369a1" text-anchor="middle">5. tools</text>
+<g filter="url(#lrn-rough)"><path d="M540.3 590.5 Q592.7 588.9 641.1 588.9" fill="none" stroke="#0369a1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<g filter="url(#lrn-rough)"><path d="M642.2 589.7 Q642.1 491.5 642 397.1" fill="none" stroke="#0369a1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<g filter="url(#lrn-rough)"><path d="M642 398 Q593.8 395.9 543 398 M550.6 393.2 L543 398 L551.1 401.8" fill="none" stroke="#0369a1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<text x="654" y="484" font-size="23" fill="#0369a1">6. loop</text>
+<text x="654" y="510" font-size="17" fill="#475569">until done</text>
+<g filter="url(#lrn-rough)"><path d="M540.8 371.5 Q557.6 372.8 574.3 372.4" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<g filter="url(#lrn-rough)"><path d="M575 372 Q579.3 275.1 575 181 M579.6 188.8 L575 181 L570.9 189" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<text x="588" y="204" font-size="19" fill="#0f766e">response</text>
+<g filter="url(#lrn-rough)"><path d="M540 622 Q643.4 625.2 748 622 M740.2 626.5 L748 622 L740 617.9" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<g filter="url(#lrn-rough)"><path d="M748.3 589 Q815.9 591.3 891.6 589.3 M886.5 584.8 Q886.1 623.5 886.3 660.6 M889.8 654.6 Q821.1 657.3 747.8 655.9 M750.8 658.8 Q751.9 620.7 752.1 585.9" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></g><text x="819" y="615.3" font-size="20" fill="#0f172a" text-anchor="middle">order and</text><text x="819" y="642.3" font-size="20" fill="#0f172a" text-anchor="middle">payments</text>
+<g filter="url(#lrn-rough)"><path d="M815 543.5 Q815.2 566 813.8 586.4" fill="none" stroke="#0369a1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<g filter="url(#lrn-rough)"><path d="M733.9 472.8 Q811.3 475 888.3 473.1 M885.2 469.4 Q884.9 507.3 885.3 546.5 M891.4 542.8 Q814.7 539.7 733.5 541 M735.6 547.2 Q734.2 505 736 468" fill="none" stroke="#0369a1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<text x="811" y="502" font-size="20" fill="#0f172a" text-anchor="middle">8. reliability</text>
+<text x="811" y="526" font-size="17" fill="#475569" text-anchor="middle">safe retries</text>
+<g filter="url(#lrn-rough)"><path d="M147.6 700.1 Q288.4 703.4 425.4 699.9 M419.5 697 Q419.2 734.1 419.1 769.4 M422.9 769.3 Q287.4 771 147 769.1 M149.4 769.8 Q151.2 731.3 149.7 695.2" fill="none" stroke="#0369a1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<text x="285" y="729" font-size="21" fill="#0f172a" text-anchor="middle">2. evaluation</text>
+<text x="285" y="753" font-size="17" fill="#0369a1" text-anchor="middle">30 test questions</text>
+<g filter="url(#lrn-rough)"><path d="M285 698 Q289.3 684.3 285 674 M291.1 680.6 L285 674 L282.7 682.7" fill="none" stroke="#0369a1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<g filter="url(#lrn-rough)"><path d="M447.8 699.1 Q587.9 697.2 722.2 701.4 M721 695.7 Q721.5 732.2 718.8 772.3 M721.4 768.4 Q585.5 767.2 448.2 768.3 M451.2 769.2 Q449.1 731.4 449.7 696.4" fill="none" stroke="#0369a1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<text x="585" y="729" font-size="21" fill="#0f172a" text-anchor="middle">10. coding agents</text>
+<text x="585" y="753" font-size="17" fill="#475569" text-anchor="middle">write and test code</text>
+<g filter="url(#lrn-rough)"><path d="M585 698 Q587.3 684.9 585 674 M591.1 680.6 L585 674 L582.7 682.7" fill="none" stroke="#0369a1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g>
+</svg>

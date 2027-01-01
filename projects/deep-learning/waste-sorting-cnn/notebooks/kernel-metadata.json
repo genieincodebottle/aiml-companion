@@ -1,0 +1,15 @@
+{
+  "id": "rajsri78/waste-sorting-cnn",
+  "title": "Waste Sorting CNN",
+  "code_file": "waste_sorting_cnn.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "false",
+  "keywords": ["deep learning", "pytorch", "cnn", "image classification", "computer vision"],
+  "dataset_sources": ["feyzazkefe/trashnet"],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}
