@@ -13,7 +13,7 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from api.deps import get_pipeline
 from src.gate import route
 from src.models.backbone import EMBEDDING_VERSION
-from src.schemas import CLASSES, Prediction
+from src.schemas import CLASSES, DefectClass, Prediction
 
 app = FastAPI(title="Visual Defect Triage")
 
@@ -62,7 +62,8 @@ async def triage(image_id: str, file: UploadFile = File(...)) -> Prediction:
         image_id=image_id,
         predicted=predicted,
         confidence=confidence,
-        route=route(predicted, confidence),
+        # The gate asks how likely the part is good, not how sure the model is.
+        route=route(predicted, float(probs[CLASSES.index(DefectClass.PASS)])),
         neighbours=retrieval.neighbours(vec),
         embedding_version=EMBEDDING_VERSION,
     )

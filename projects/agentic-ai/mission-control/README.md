@@ -244,7 +244,7 @@ a passing run moves the `production` label to the new prompt; rollback is
 
 ```bash
 cd backend
-uv run pytest -q          # 140 tests, 1 skipped without the otel extra; never calls a model   (make test-backend)
+uv run pytest -q          # 142 tests, 1 skipped without the otel extra; never calls a model   (make test-backend)
 cd ../frontend
 npm run test              # console unit tests   (make test-frontend)
 npm run test:e2e          # browser journeys, starts its own servers (needs: npx playwright install chromium)

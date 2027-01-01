@@ -248,3 +248,23 @@ def test_unsafe_misses_are_counted_apart_from_cautious_ones():
     assert report["unsafe_misses"] == 1
     by_id = {c["alert_id"]: c for c in report["cases"]}
     assert by_id["ALRT-001"]["unsafe"] and not by_id["ALRT-003"]["unsafe"]
+
+
+def test_the_stub_reports_pep_layering_only_where_there_is_a_pep():
+    """`pep_in_network` is a field name in every expansion, so matching the bare word
+    "pep" reported layering for every alert, the bakery included."""
+    import json
+
+    from src.models.schemas import GraphFinding
+    from src.tenants.fincrime.data import list_alerts
+    from src.tenants.fincrime.stub_brain import synthesize
+    from src.tenants.fincrime.tools import FincrimeTools
+
+    tools = FincrimeTools()
+    flagged = []
+    for alert in list_alerts():
+        prompt = f"Entity network: {json.dumps(tools.graph_expand(alert.entity_id).data)}"
+        finding = synthesize(GraphFinding, "", prompt)
+        if any("PEP" in p for p in finding.suspicious_patterns):
+            flagged.append(alert.id)
+    assert flagged == ["ALRT-002"]

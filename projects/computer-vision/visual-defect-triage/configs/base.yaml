@@ -6,7 +6,8 @@ image_size: 224
 embed_dim: 768
 num_classes: 7
 
-# The two numbers the whole gate depends on. They are a business decision, not an
+# The two numbers the whole gate depends on, both on the calibrated probability
+# that the part is good. They are a business decision, not an
 # engineering constant, so they live in configuration where they can be audited.
 accept_above: 0.98
 reject_below: 0.02

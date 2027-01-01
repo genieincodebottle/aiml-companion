@@ -403,7 +403,7 @@ Real failures it prevents, each a test:
 | `Kaohsiung, Taiwan` staying separate from `Kaohsiung` | The exposure query returns *some* rows, silently missing whichever suppliers attached to the other node. |
 | `DSP-3300` labelled a Product by the model | A phantom Product no BOM contains, while the real Component loses its mentions. |
 
-**And one over-correction, worth more than the successes.** An early version folded plurals so `NdFeB magnets` and `NdFeB magnet` would merge. It worked, and quietly keyed `Helios Fluidics` as `helio-fluidic`, `Sentinel Optics` as `sentinel-optic`. Nothing failed. The graph worked. Every identifier just looked broken, which in a system whose entire value is auditability is a real cost. **The fix was to delete the rule, not to add exceptions to it** - stage 3 already handles singular/plural pairs at 0.97 similarity. The general mechanism covered the specific case, and the specific rule was doing damage elsewhere.
+**And one over-correction, worth more than the successes.** An early version folded plurals so `NdFeB magnets` and `NdFeB magnet` would merge. It worked, and quietly keyed `Helios Fluidics` as `helio-fluidic`, `Sentinel Optics` as `sentinel-optic`. Nothing failed. The graph worked. Every identifier just looked broken, which in a system whose entire value is auditability is a real cost. **The fix was to delete the rule, not to add exceptions to it** - stage 3 already handles singular/plural pairs at 0.96 similarity. The general mechanism covered the specific case, and the specific rule was doing damage elsewhere.
 
 ---
 

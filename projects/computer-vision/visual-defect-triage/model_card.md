@@ -36,8 +36,11 @@ the backbone. Nothing else changes.
 | ECE before calibration | 0.013 |
 | ECE after calibration | 0.009 |
 | fitted temperature | 1.626 |
-| auto-accept share | 79.6% |
-| escaped errors | 6 of 1,433 accepted (0.42%) |
+| auto-accept share | 50.7% |
+| auto-reject share | 30.2% |
+| review share | 19.1% |
+| escaped defects | 3 of 913 accepted (0.33%) |
+| good parts rejected | 0 |
 
 ## Evaluation approach
 

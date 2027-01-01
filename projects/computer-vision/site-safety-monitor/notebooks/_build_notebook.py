@@ -36,7 +36,7 @@ The budget arithmetic, the point-in-polygon test and the dwell timer
 below are the repository's code verbatim. The shift simulation in section
 4 is a teaching reduction of it: no tracker, no zone geometry, no
 cooldown. So its reduction ratio comes out around 200 to one where the
-full pipeline reports 103 to one, and the difference is exactly the work
+full pipeline reports 107 to one, and the difference is exactly the work
 those three parts do. Run `python run.py demo` in the repository for the real
 figures.
 
@@ -195,7 +195,7 @@ def run(conf_threshold, actors, events):
         if not reads_as_violation:
             continue
         if a["conf"] < conf_threshold:
-            continue                      # filtered before the tracker
+            continue                      # too weak to start a track
         n = int((a["end"] - a["start"]) * FPS)
         seen = deque(maxlen=15)
         dwell = DwellTimer()

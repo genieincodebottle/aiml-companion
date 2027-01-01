@@ -93,6 +93,6 @@ def test_a_third_zone_clears_its_own_dwell_clock(tmp_path):
     dwell = DwellTimer()
     sink = AlertSink(ClipBuffer(15, 7), ClipStore(str(tmp_path)))
     run(frames, lambda f: f.boxes, ByteTracker(high_conf=0.45), ClassVote(),
-        zs, dwell, sink, conf=0.45)
+        zs, dwell, sink)
 
     assert sink.fired == [], "the dwell clock survived the worker leaving"

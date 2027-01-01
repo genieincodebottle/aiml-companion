@@ -74,7 +74,7 @@ _FUZZY_THRESHOLD = 0.90
 #
 # The fix was to delete the rule, not to add exceptions to it. Stage 3 below
 # already handles singular/plural pairs correctly: "ndfeb magnet" and "ndfeb
-# magnets" score 0.97 on SequenceMatcher, comfortably over the 0.90 threshold,
+# magnets" score 0.96 on SequenceMatcher, comfortably over the 0.90 threshold,
 # and the containment guard does not reject them because neither token set
 # contains the other. The general mechanism covered the specific case, and the
 # specific rule was doing damage elsewhere.

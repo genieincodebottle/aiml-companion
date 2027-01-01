@@ -31,8 +31,9 @@ def write_report(run_dir, overall: float, by_class: list[dict], gate: dict,
         f"auto-reject {gate['auto_reject_share']:.1%}, "
         f"review {gate['review_share']:.1%}",
         "",
-        f"escaped {gate['escaped_errors']} errors "
-        f"({gate['escape_rate']:.2%} of accepted)",
+        f"escaped {gate['escaped_errors']} defects "
+        f"({gate['escape_rate']:.2%} of accepted), "
+        f"rejected {gate['good_parts_rejected']} good parts",
         "",
     ]
     out = run_dir / "report.md"

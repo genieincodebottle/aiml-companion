@@ -12,14 +12,14 @@ import numpy as np
 from src.calibrate import fit_temperature
 from src.config import settings
 from src.data.splits import assert_no_batch_leak, split_by_batch
-from src.gate import route
+from src.gate import NEVER_AUTO, route
 from src.metrics.calibration import expected_calibration_error, reliability_table
 from src.metrics.gate_sim import simulate, sweep
 from src.metrics.slices import ceilings_sum_to_error_budget, slice_report
 from src.report import write_csv, write_report
 from src.retrieval.index import build
 from src.retrieval.service import RetrievalService
-from src.schemas import CLASSES, Route
+from src.schemas import CLASSES, DefectClass, Route
 from src.train import train
 
 LABEL_BUDGET = 3000
@@ -79,13 +79,18 @@ def main() -> None:
     assert ceilings_sum_to_error_budget(by_class, overall), "ceilings must sum to the error budget"
 
     # 6. The gate.
-    gate = simulate(conf, correct, settings.accept_above, settings.reject_below)
-    routes = [route(CLASSES[p], float(c)) for p, c in zip(pred, conf)]
+    #    It reads the probability that the part is good, not the top score.
+    good = CLASSES.index(DefectClass.PASS)
+    p_good = cal[:, good]
+    is_good = test_labels == good
+    held = np.array([CLASSES[p] in NEVER_AUTO for p in pred])
+    gate = simulate(p_good, is_good, settings.accept_above, settings.reject_below, held)
+    routes = [route(CLASSES[p], float(g)) for p, g in zip(pred, p_good)]
     reviewed = sum(1 for r in routes if r is Route.REVIEW)
-    print(f"gate: accept {gate['auto_accept_share']:.1%}, review {gate['review_share']:.1%}, "
-          f"escaped {gate['escaped_errors']}")
-    print(f"policy routes to review: {reviewed / len(routes):.1%} "
-          f"(higher than the gate share, because two classes never auto-accept)")
+    assert abs(reviewed / len(routes) - gate["review_share"]) < 1e-9, "the sweep and the gate disagree"
+    print(f"gate: accept {gate['auto_accept_share']:.1%}, reject {gate['auto_reject_share']:.1%}, "
+          f"review {gate['review_share']:.1%}")
+    print(f"escaped {gate['escaped_errors']} defects, rejected {gate['good_parts_rejected']} good parts")
 
     # 7. Retrieval over the same vectors, no second forward pass.
     index, ids = build(embeddings, [r["image_id"] for r in rows])
@@ -109,7 +114,7 @@ def main() -> None:
         {k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items()} for r in by_class])
     write_csv(ART / "threshold_sweep.csv", [
         {k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items()}
-        for r in sweep(conf, correct)])
+        for r in sweep(p_good, is_good, always_review=held)])
     write_csv(ART / "reliability.csv", reliability_table(conf, correct))
     (ART / "report.md").write_text((RUN / "report.md").read_text(encoding="utf-8"), encoding="utf-8")
     print(f"wrote {ART}/report.md, slice_report.csv, threshold_sweep.csv, reliability.csv")

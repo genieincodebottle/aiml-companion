@@ -299,7 +299,7 @@ Nothing failed. The graph worked. Every identifier just looked broken, which in 
 whose whole value is auditability is a real cost.
 
 **The fix was to delete the rule, not to add exceptions to it.** The guarded fuzzy stage
-already merged singular and plural pairs at 0.97 similarity, so the general mechanism
+already merged singular and plural pairs at 0.96 similarity, so the general mechanism
 covered the specific case and the specific rule was doing damage elsewhere. Deleting is a
 legitimate fix, and it is the one that usually gets skipped.
 """),

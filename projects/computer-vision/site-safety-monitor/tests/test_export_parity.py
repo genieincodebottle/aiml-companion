@@ -56,8 +56,8 @@ def test_export_refuses_a_partitioned_graph():
     assert info["engines"] == 3
     assert info["partitioned"]
     assert info["fallbacks"] == {"ScatterND", "NonZero"}
-    # Two boundaries, both directions, 0.546 ms a copy.
-    assert info["copy_overhead_ms"] == pytest.approx(2.184, abs=1e-3)
+    # Two boundaries, one copy each, 0.546 ms a copy.
+    assert info["copy_overhead_ms"] == pytest.approx(1.092, abs=1e-3)
 
 
 def test_a_clean_export_passes():

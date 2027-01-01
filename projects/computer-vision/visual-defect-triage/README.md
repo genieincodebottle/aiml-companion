@@ -4,7 +4,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.12+-blue)
 ![NumPy](https://img.shields.io/badge/NumPy-2.5-orange)
-![Tests](https://img.shields.io/badge/tests-29%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-31%20passing-brightgreen)
 
 **Accuracy tells you how often the model is right. It tells you nothing about
 when to trust it. This project builds the second thing.**
@@ -41,6 +41,15 @@ and only the confidence moves.
 
 That is the whole point. It buys you a confidence you can put a threshold on
 without touching the model's decisions.
+
+The gate reads one of those numbers, the probability that the part is good. From
+0.98 the part is accepted, up to 0.02 it is rejected, and a person looks at the
+rest. It does not read the top score. With seven classes that is never below 1/7,
+so nothing would ever be rejected, and a certain scratch would be accepted.
+
+An honest model is also less sure, so calibration sends **more** parts to a
+person here, 19.1 percent instead of 11.4. In return 3 defects get through
+instead of 9.
 
 ```
 fitted temperature: 1.626
@@ -115,7 +124,7 @@ itself. There is a `Makefile` with the same targets if you prefer it, but
 python run.py test       # or: pytest
 ```
 
-29 tests, about 5 seconds. The ones that need torch skip themselves with
+31 tests, about 5 seconds. The ones that need torch skip themselves with
 `pytest.importorskip`, so a clean install runs the whole suite green.
 
 ## 6. What each piece is for
@@ -186,7 +195,7 @@ src/
 ├── monitor/drift.py              embedding distribution over time
 └── run_pipeline.py               the whole argument end to end
 api/                              FastAPI, with the batching seam
-tests/                            29 tests
+tests/                            31 tests
 ```
 
 ## 10. Track modules this covers

@@ -17,6 +17,6 @@ ECE 0.009 at temperature 1.63
 
 ## Gate
 
-auto-accept 79.6%, auto-reject 0.0%, review 20.4%
+auto-accept 50.7%, auto-reject 30.2%, review 19.1%
 
-escaped 6 errors (0.42% of accepted)
+escaped 3 defects (0.33% of accepted), rejected 0 good parts

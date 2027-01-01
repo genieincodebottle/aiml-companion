@@ -6,8 +6,8 @@ import re
 import subprocess
 import sys
 
-#: A boundary between engines copies the activation out of the accelerator
-#: and back. Measured on this graph at 640x640.
+#: A boundary between two engines copies the activation once, either off the
+#: accelerator or back onto it. Measured on this graph at 640x640.
 ACTIVATION_MB = 3.28
 COPY_MS = 0.546
 
@@ -27,8 +27,8 @@ def parse_log(log: str) -> dict:
         "engines": engines,
         "fallbacks": fallbacks,
         "boundaries": boundaries,
-        # Each boundary copies the activation BOTH ways.
-        "copy_overhead_ms": boundaries * 2 * COPY_MS,
+        # One copy per boundary, out at the first and back in at the second.
+        "copy_overhead_ms": boundaries * COPY_MS,
         "partitioned": engines > 1,
     }
 

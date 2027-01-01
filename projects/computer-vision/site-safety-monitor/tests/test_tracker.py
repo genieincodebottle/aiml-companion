@@ -116,10 +116,48 @@ def test_the_tracker_receives_every_frame_including_the_skipped_ones():
     with tempfile.TemporaryDirectory() as d:
         sink = AlertSink(ClipBuffer(15, 7), ClipStore(d))
         run(frames, lambda f: f.boxes, spy, ClassVote(), ZoneSet(ZONES),
-            DwellTimer(), sink, conf=0.45, detect_every=2)
+            DwellTimer(), sink, detect_every=2)
 
     assert len(spy.calls) == len(frames), "the tracker missed a frame"
     empty = [c for c in spy.calls if c[1] == 0]
     assert empty, "no frame was skipped, so the claim was never exercised"
     # Frames 1, 3, ... 19: the odd half of twenty.
     assert len(empty) == 10
+
+
+def test_weak_boxes_reach_the_tracker_through_the_whole_loop():
+    """Three seconds behind a pillar, through pipeline.run and not only here.
+
+    The tracker always had its second pass and the tests above always passed.
+    The loop filtered the weak boxes out first, so it never ran.
+    """
+    from src.pipeline import run
+    from src.alerts import AlertSink
+    from src.clip_buffer import ClipBuffer, ClipStore
+    from src.dwell import DwellTimer
+    from src.sim.scene import Frame, ZONES
+    from src.zones import ZoneSet
+    import tempfile
+
+    frames = [Frame(idx=i, ts=i / 15, camera_id="cam_north",
+                    boxes=[box(300.0, 430.0, conf=0.30 if 60 <= i < 105 else 0.80)])
+              for i in range(165)]
+    tracker = ByteTracker(high_conf=0.45)
+    with tempfile.TemporaryDirectory() as d:
+        sink = AlertSink(ClipBuffer(15, 7), ClipStore(d))
+        run(frames, lambda f: f.boxes, tracker, ClassVote(), ZoneSet(ZONES),
+            DwellTimer(), sink)
+    assert [t.track_id for t in tracker.tracks] == [1]
+
+
+def test_the_detector_keeps_the_weak_boxes():
+    """The same mistake, one step earlier. NMS used the high threshold."""
+    import numpy as np
+    from src.detector import Detector
+
+    class OneWeakBox:
+        def infer(self, img):
+            return np.array([[100.0, 100.0, 160.0, 260.0, 0.30, 2.0]])
+
+    boxes = Detector(OneWeakBox())(np.zeros((640, 640, 3), np.uint8))
+    assert [round(b.conf, 2) for b in boxes] == [0.30]

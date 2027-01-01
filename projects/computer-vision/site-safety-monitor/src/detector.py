@@ -6,6 +6,7 @@ from src.config import settings
 from src.postprocess import nms
 from src.preprocess import letterbox, unletterbox
 from src.schemas import Box, PPEClass
+from src.tracker import LOW_CONF
 
 #: Engine class index order. Fixed once, because an engine exported with a
 #: different order is a silent relabelling of every prediction.
@@ -21,7 +22,10 @@ CLASS_ORDER = (
 class Detector:
     def __init__(self, engine, conf: float | None = None):
         self.engine = engine
-        self.conf = settings.conf_threshold if conf is None else conf
+        # The floor is the tracker's low one, not settings.conf_threshold. The
+        # boxes in between are what keeps a half hidden worker's ID alive.
+        # max_detections still caps what NMS has to compare.
+        self.conf = LOW_CONF if conf is None else conf
 
     def __call__(self, frame) -> list[Box]:
         with stage("letterbox"):

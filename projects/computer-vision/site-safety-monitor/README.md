@@ -4,7 +4,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.12+-blue)
 ![NumPy](https://img.shields.io/badge/NumPy-2.5-orange)
-![Tests](https://img.shields.io/badge/tests-53%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-55%20passing-brightgreen)
 
 **The frame budget decides the architecture. Everything else in this project
 follows from a number you miss by 0.17 milliseconds.**
@@ -49,8 +49,8 @@ and frame rate. None of them is written down twice.
 ## 3. What the pipeline is actually for
 
 A ten hour shift is 1,080,000 frames. In the simulated shift the detector
-produces **6,091** frames on which a violation is visible inside a zone. The
-safety officer receives **59 alerts**.
+produces **6,604** frames on which a violation is visible inside a zone. The
+safety officer receives **62 alerts**.
 
 | Stage | What it removes |
 |---|---|
@@ -59,22 +59,22 @@ safety officer receives **59 alerts**.
 | Dwell timer, 3 s | People walking past a line rather than crossing it |
 | Cooldown by zone and violation | A group entering one zone, as one situation |
 
-That is a reduction of about **103 to one**, and none of it comes from the
+That is a reduction of about **107 to one**, and none of it comes from the
 detector.
 
 The zone test is the cheapest of these and removes the most. Testing the box
 centre instead of the feet puts a tall worker inside a zone while they are
-standing outside it: in the demo that is 25,164 zone hits instead of 12,400.
+standing outside it: in the demo that is 25,595 zone hits instead of 12,913.
 
 ## 4. The confidence threshold is a real decision
 
 ```
 conf   alerts  real  false  precision  recall
-0.15      69     52     17       0.75    0.81
-0.25      67     52     15       0.78    0.81
-0.35      63     52     11       0.83    0.81
-0.45      59     53      6       0.90    0.83
-0.55      57     52      5       0.91    0.81
+0.15      68     52     16       0.76    0.81
+0.25      68     52     16       0.76    0.81
+0.35      64     52     12       0.81    0.81
+0.45      62     52     10       0.84    0.81
+0.55      58     53      5       0.91    0.83
 ```
 
 Recall barely moves. What moves is how many wrong alerts a person opens, and a
@@ -139,10 +139,10 @@ works without touching any code.
 python run.py test       # or: pytest
 ```
 
-53 tests, about 5 seconds, including an end-to-end gate over a simulated three
+55 tests, about 5 seconds, including an end-to-end gate over a simulated three
 hours.
 
-## 6. Three things this repository learned the hard way
+## 6. Four things this repository learned the hard way
 
 **A demo the tracker cannot track proves nothing.** The first scene generator
 placed each actor at a random point in the zone on every frame. The pipeline
@@ -155,6 +155,14 @@ The tracker held its own 0.50 while the config said 0.45, so only boxes above
 0.50 could start a track and the sweep in section 4 came out flat from 0.15 to
 0.45. The knob in the config file did nothing and nothing errored.
 `src/tracker.py` now derives its gate from the setting, and a test pins it.
+
+**A tracker that never gets the weak boxes is not ByteTrack.** The second pass
+was there and its unit tests passed, but `src/pipeline.py` and the NMS step both
+dropped every box under the threshold first. A worker behind a pillar came back
+as a new person. Now the tracker holds the only gate, and a test runs the pillar
+through the whole loop. It costs something too: a mislabelled worker who crosses
+the threshold once is now followed as well, so at 0.45 the demo has 10 false
+alerts where it had 6.
 
 **A gate nobody has broken on purpose is not known to work.** Six deliberate
 regressions were injected and the suite re-run for each. Five were caught. The
@@ -173,7 +181,7 @@ numpy and nothing else, and writes nothing to disk.
 The budget arithmetic, the point-in-polygon test and the dwell timer in it are
 this repository's code verbatim. Section 4 of the notebook is a teaching
 reduction with no tracker, no zone geometry and no cooldown, so it reports
-about 200 to one where the full pipeline reports 103 to one. The difference is
+about 200 to one where the full pipeline reports 107 to one. The difference is
 exactly the work those three parts do.
 
 **Locally**, after the setup above:
@@ -234,7 +242,7 @@ scripts/export.py          ONNX to TensorRT, refusing a partitioned graph
 scripts/check_alerts.py    the CI gate
 scripts/test_walk.py       the only test that covers the lens
 docs/RUNBOOK.md            what to do when the alerts stop
-tests/                     53 tests
+tests/                     55 tests
 ```
 
 ## 10. Track modules this covers
@@ -263,12 +271,12 @@ fps and walking pace and would not be at speed.
 
 **Cooldown can mask a second event.** Deduplication keys on zone and violation,
 so a genuinely different worker entering the same zone within five minutes is
-suppressed. That is the intended trade and it costs about ten suppressions a
+suppressed. That is the intended trade and it costs about twelve suppressions a
 shift.
 
 **The blog's figures and this repo's differ.** The walkthrough describes a site
 producing 4,320 raw detections and 62 alerts, a 70 to one reduction. This
-repository measures 6,091 and 59, about 103 to one, because its detections are
+repository measures 6,604 and 62, about 107 to one, because its detections are
 synthetic with a hand-chosen confidence distribution. The shape of the argument
 is identical and the numbers are not.
 

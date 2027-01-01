@@ -56,14 +56,14 @@ Ten hours, two cameras, 64 ground-truth violations.
 
 | conf | alerts | real | false | precision | recall |
 |---|---|---|---|---|---|
-| 0.15 | 69 | 52 | 17 | 0.75 | 0.81 |
-| 0.25 | 67 | 52 | 15 | 0.78 | 0.81 |
-| 0.35 | 63 | 52 | 11 | 0.83 | 0.81 |
-| **0.45** | **59** | **53** | **6** | **0.90** | **0.83** |
-| 0.55 | 57 | 52 | 5 | 0.91 | 0.81 |
+| 0.15 | 68 | 52 | 16 | 0.76 | 0.81 |
+| 0.25 | 68 | 52 | 16 | 0.76 | 0.81 |
+| 0.35 | 64 | 52 | 12 | 0.81 | 0.81 |
+| **0.45** | **62** | **52** | **10** | **0.84** | **0.81** |
+| 0.55 | 58 | 53 | 5 | 0.91 | 0.83 |
 
-At the operating point the pipeline turns 6,091 raw violation detections
-into 59 alerts, a reduction of about 103 to one. None of that reduction
+At the operating point the pipeline turns 6,604 raw violation detections
+into 62 alerts, a reduction of about 107 to one. None of that reduction
 comes from the detector. It comes from the class vote, the dwell timer
 and the cooldown.
 
@@ -78,7 +78,7 @@ and the cooldown.
 - **Cooldown can mask a second event.** Deduplication keys on zone and
   violation, so a genuinely different worker entering the same zone
   within five minutes is suppressed. That is the intended trade, and it
-  is visible in the demo as ten suppressions across a shift.
+  is visible in the demo as twelve suppressions across a shift.
 - **The demo figures are not site figures.** They come from synthetic
   detections with a hand-chosen confidence distribution. They show the
   shape of the trade, not the performance of a real detector.

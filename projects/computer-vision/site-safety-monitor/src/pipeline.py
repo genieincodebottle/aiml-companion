@@ -5,7 +5,6 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from src.budget import MODELLED_MS, modelled_frame_ms, stage
-from src.config import settings
 from src.frame_skip import should_detect
 from src.schemas import VIOLATION_CLASSES, PPEClass
 
@@ -38,12 +37,17 @@ class RunStats:
 
 
 def run(frames, detector_fn, tracker, votes, zones, dwell, sink,
-        conf: float | None = None, detect_every: int | None = None,
+        detect_every: int | None = None,
         compare_centre_rule: bool = False) -> RunStats:
     """`detector_fn(frame) -> list[Box]` so the demo can feed detections
-    directly and the device can feed the engine, with the same loop."""
+    directly and the device can feed the engine, with the same loop.
+
+    There is no confidence filter here. The tracker holds the only gate. An
+    earlier version dropped every box below the threshold before the tracker
+    saw it, so the second pass had nothing to work with, and a worker behind
+    a pillar came back as a new person.
+    """
     st = RunStats()
-    conf = settings.conf_threshold if conf is None else conf
 
     # Names come from the ZoneSet rather than being written here. An earlier
     # version cleared the dwell clock for "crane_radius" and "excavation" by
@@ -54,7 +58,7 @@ def run(frames, detector_fn, tracker, votes, zones, dwell, sink,
     for f in frames:
         detect = should_detect(f.idx, tracker.has_tracks(), detect_every)
         if detect:
-            boxes = [b for b in detector_fn(f) if b.conf >= conf]
+            boxes = detector_fn(f)                 # weak boxes included
             st.detected_frames += 1
         else:
             boxes = []                             # tracker carries this frame
@@ -119,7 +123,7 @@ def run_shift(frames_by_camera, detector_fn, zones_cfg, sink,
         # note at the top of src/tracker.py for why that is not optional.
         st = run(frames, detector_fn, ByteTracker(high_conf=conf), ClassVote(),
                  ZoneSet(zones_cfg), DwellTimer(dwell_seconds), sink,
-                 conf=conf, detect_every=detect_every,
+                 detect_every=detect_every,
                  compare_centre_rule=compare_centre_rule)
         for field_name in ("frames", "detected_frames", "skipped_frames",
                            "raw_violation_detections", "alerts",

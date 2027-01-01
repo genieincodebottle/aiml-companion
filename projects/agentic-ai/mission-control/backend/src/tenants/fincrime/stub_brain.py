@@ -66,7 +66,10 @@ def synthesize(schema: Type[T], system: str, user: str) -> T:
             related.append("E900")
         if _has(text, "fan-out", "fan out", "structuring"):
             patterns.append("fan-out structuring to newly opened accounts")
-        if _has(text, "pep", "layering"):
+        # The tool's PEP list, or the customer's own file note. The bare word "pep" is in
+        # every expansion, as the field name `pep_in_network`, so matching it reported
+        # layering for every alert, the bakery included.
+        if _has(text, '"pep_in_network": ["', "foreign pep"):
             patterns.append("layering through a PEP-controlled entity")
         return GraphFinding(  # type: ignore[return-value]
             related_entities=related,

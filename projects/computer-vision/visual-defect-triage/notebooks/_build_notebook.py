@@ -294,11 +294,16 @@ made on ceiling and cost rather than on rate alone.
 md("""
 ## 6. The gate, and the rule no confidence can bypass
 
-Routing is a business rule rather than a model output. Above the accept threshold
-the part goes through, below the reject threshold it is scrapped, and everything
+Routing is a business rule rather than a model output. The gate reads one number,
+the calibrated probability that the part is good. Above the accept threshold the
+part goes through, below the reject threshold it is scrapped, and everything
 between goes to a human.
 
-Two classes ignore the confidence entirely. A structural failure reaching a
+It does not read the top score. With seven classes that is never below 1/7, so a
+reject threshold of 0.02 could never fire, and a certain scratch would be
+accepted.
+
+Two classes ignore the number entirely. A structural failure reaching a
 customer is not comparable to a scratch reaching one, so `hairline_crack` and
 `weld_void` always reach a reviewer whatever the model says.
 
@@ -311,31 +316,36 @@ code("""
 ACCEPT_ABOVE, REJECT_BELOW = 0.98, 0.02
 NEVER_AUTO = {"hairline_crack", "weld_void"}
 
-def route(cls_name, confidence):
+def route(cls_name, p_good):
     if cls_name in NEVER_AUTO:
         return "review"
-    if confidence >= ACCEPT_ABOVE:
+    if p_good >= ACCEPT_ABOVE:
         return "auto_accept"
-    if confidence <= REJECT_BELOW:
+    if p_good <= REJECT_BELOW:
         return "auto_reject"
     return "review"
 
-routes = [route(CLASSES[p], float(c)) for p, c in zip(pred, conf)]
+GOOD = CLASSES.index("pass")
+p_good = cal[:, GOOD]
+is_good = y_test == GOOD
+held = np.array([CLASSES[p] in NEVER_AUTO for p in pred])
+
+routes = [route(CLASSES[p], float(g)) for p, g in zip(pred, p_good)]
 counts = Counter(routes)
 
-accepted = conf >= ACCEPT_ABOVE
-escaped = int((accepted & ~correct).sum())
+accepted = (p_good >= ACCEPT_ABOVE) & ~held
+escaped = int((accepted & ~is_good).sum())
 
 for k in ("auto_accept", "auto_reject", "review"):
     print(f"{k:<14}{counts[k] / len(routes):>7.1%}")
 print()
-print(f"escaped errors {escaped} of {int(accepted.sum())} accepted "
+print(f"escaped defects {escaped} of {int(accepted.sum())} accepted "
       f"({escaped / max(int(accepted.sum()), 1):.2%})")
 print()
 print(f"{'accept_above':>14}{'accept share':>15}{'escaped':>10}")
 for t in (0.90, 0.95, 0.98, 0.99):
-    a = conf >= t
-    print(f"{t:>14.2f}{a.mean():>15.1%}{int((a & ~correct).sum()):>10}")
+    a = (p_good >= t) & ~held
+    print(f"{t:>14.2f}{a.mean():>15.1%}{int((a & ~is_good).sum()):>10}")
 """)
 
 md("""
@@ -433,7 +443,7 @@ md("""
 - **The reviewer queue is a labelling pipeline.** It is free, it is drawn from the
   hard part of the distribution, and it must never contaminate the eval set.
 
-The full project, with the API, the FAISS index, the drift monitor and 29 tests,
+The full project, with the API, the FAISS index, the drift monitor and 31 tests,
 is at `projects/computer-vision/visual-defect-triage/`.
 """)
 

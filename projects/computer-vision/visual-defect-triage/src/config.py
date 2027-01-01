@@ -24,7 +24,8 @@ class Settings(BaseSettings):
     embed_dim: int = 768
     num_classes: int = 7
 
-    # The two numbers the whole gate depends on. Widening accept_above from 0.98
+    # The two numbers the whole gate depends on, both on the probability that the
+    # part is good. Widening accept_above from 0.98
     # to 0.99 sends more images to a human, which is a cost and quality trade a
     # plant manager makes rather than an engineering constant.
     accept_above: float = 0.98
